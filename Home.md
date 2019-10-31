@@ -1,1 +1,1 @@
-Welcome to the hyped-2020 wiki!
+Welcome to the hyped-2020 wiki! The idea behind this wiki is to have a central hub of knowledge, so that people can be redirected here if they every have any questions that other people have already encountered. Topics can include things like how to use git, how to set up a beaglebone, how we use clickup, and a lot more.
