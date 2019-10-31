@@ -1,5 +1,5 @@
 # Editing and Adding to the Wiki
-The wiki is actually just a git repository of markdown files and images that you can clone. This means that everything that can be done with a normal git repo can be done with the wiki, like pushing and pulling, and editing files on your local repo. **All text wiki files must be in markdown!** Other supported markup formats like Textile work too, but markdown is widely used and what people typically are comfortable with. PDFs cannot be uploaded to the wiki (not a supported format and PDF's cannot be edited easily anyways). Images can be uploaded to the wiki to be displayed in markdown files, there is a section below going into more detail.
+The wiki is actually just a git repository of markdown files and images that you can clone. This means that everything that can be done with a normal git repo can be done with the wiki, like pushing and pulling, and editing files on your local repo. It is a completely separate repo from the `hyped-2020` repo, meaning no files are shared or anything. **All text wiki files must be in markdown!** Other supported markup formats like Textile work too, but markdown is widely used and what people typically are comfortable with. PDFs cannot be uploaded to the wiki (not a supported format and PDF's cannot be edited easily anyways). Images can be uploaded to the wiki to be displayed in markdown files, there is a section below going into more detail.
 
 ## Wiki repository structure
 Note that although the wiki is just a regular git repo, and thus has normal directories like you would find in any other repo, directory structure **does not** impact how wiki pages are displayed. No matter how wiki markdown files are organized in directories, it is totally irrelevant and GitHub will simply display all markdown files it finds as one long list of pages, as shown in the screenshot.
@@ -36,4 +36,14 @@ When on the web interface, navigate to the wiki page you want to edit. Click on 
 Note that since you need a url, if you add a new page, you can only really add it to the sidebar once you publish the page and get the url to it. When you delete a page though, you can delete the markdown file and delete the link from the sidebar file in the same step.
 
 ## Adding images
-Since the wiki is just a git repo, we keep all of our images that our wiki markdown pages use inside of the `images` directory.
+Since the wiki is just a git repo, we keep all of our images that our wiki markdown pages use inside of the `images` directory. Within this directory, feel free to create further directories to keep stuff organized, but note this does not have any effect on presentation; it is purely for organization. Note that all of this must be done in a local clone of the repo, since there is no web interface equivalent.
+
+To use an image in a wiki page, simply move your image file somewhere in the `images` directory, and use the following markdown to display it:
+
+```
+[[/images/path/to/image.jpg | height = 200px]]
+```
+
+You can specify the height of the image, and the width will also be automatically adjusted to scale.
+
+Please do not go crazy on the amount of images you use, since they are quite large files and slow down cloning and pulling of the wiki repo (important when on the beaglebone). If you no longer display your image in a wiki page or simply removed the entire wiki page, **remember to remove the respective image file!** This is done by simply removing the image file, committing the change, and pushing as usual.
