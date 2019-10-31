@@ -1,4 +1,4 @@
-![HYPED Logo](https://images.squarespace-cdn.com/content/5a0b00baace864b50ecccd8e/1510672721026-87UJSVJA78EVK8ERL1D9/logo+%5B1000mm%5D.png?format=2500w&content-type=image%2Fpng)
+![HYPED Logo](https://lh3.googleusercontent.com/-15WwU4S3lbc6s0Elbi2seM6Sr9sN_lvbLWorr6w7ZzVL5Iwn7_-EILWlq_vZxrRum48nLazIGVGYDA-z_9-WN9QVyO3eAGJf2sC7HwWy44ypZ-z94XNlNgHTw6I2-R3FPmk03CbpdXS41Zga9XDSoOccO8x_1DKyIhcMttgl0ADYPa2vL6AbjFGI_FVO2gjQB9wYH7sdOC8ZzrSdUbwvTGVLllrUAM36MxcPE3CkbkKiPaWbLJCtNDnToBTDE-oOFKekCEIrTwEdFKePry4GxH-KFoXkq4_5hxoQPxx5H60Iij-B9ZCyUUERbHhCSFDQKXQ3jWh4xB6RgqAy4bG05m0cmiKMJktgXkJBnF0Q_p2W62gZAJHi6JiqGcbPBKTVkolhQBNpep3iQ5o_3fHU9ooR4DgTT1_aYQ0k4YylgZdxlgyrpfk3ufHC1hycV1pUwowCAAAWePodlUs9Dku9KKsekmA9svLynR7II6stntfbSERjzpC75GzmNeylT5tuQSM75pkSPKYNenRb6HUsPKiIULNOFnE-IuW6QZ_GXr5BlxAnGeMKWwUa3of9NdJj4FbuWPYzdjAGjwd_D7fg0xdo86whEX6MqpCowGzRDzM8pqwyT4ybzlM5A=w2880-h1530)
 
 * [Home](https://github.com/Hyp-ed/hyped-2020/wiki)
   * [Test Nesting](https://github.com/Hyp-ed/hyped-2020/wiki/Test-Nesting)
