@@ -2,3 +2,4 @@
 
 * [Home](https://github.com/Hyp-ed/hyped-2020/wiki)
 * [How to add and edit pages on the wiki](https://github.com/Hyp-ed/hyped-2020/wiki/How-to-add-and-edit-pages-on-the-wiki)
+  * Admin Stuff
