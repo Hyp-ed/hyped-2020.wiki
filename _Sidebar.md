@@ -5,4 +5,4 @@
 * Admin Stuff
   * [Using Slack](https://github.com/Hyp-ed/hyped-2020/wiki/Using-Slack)
 * Technical Guides
-  * [HYPED OS for beaglebone]
+  * [HYPED OS for beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
