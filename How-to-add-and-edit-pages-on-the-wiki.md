@@ -34,3 +34,6 @@ When on the web interface, navigate to the wiki page you want to edit. Click on 
 ```
 
 Note that since you need a url, if you add a new page, you can only really add it to the sidebar once you publish the page and get the url to it. When you delete a page though, you can delete the markdown file and delete the link from the sidebar file in the same step.
+
+## Adding images
+Since the wiki is just a git repo, we keep all of our images that our wiki markdown pages use inside of the `images` directory.
