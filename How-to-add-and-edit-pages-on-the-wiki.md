@@ -10,7 +10,7 @@ Directories are good, however, for maintaining general organization within the w
 
 The sidebar, on the other hand, gives the illusion of a directory like structure in the repo. It is actually just another markdown file, named `_Sidebar.md`, which contains an indented list of links to other wiki pages. These are just links, so they can actually link to other webpages as well, not just our wiki markdown pages.
 
-[[/images/sidebar.jpg | height = 210px]]
+[[/images/sidebar.jpg | height = 250px]]
 
 **It is required that you update the sidebar whenever you add or remove (or just want to change it's location in the sidebar) a wiki page.** The sidebar is how we intend for wiki pages to be displayed and discovered. Unfortunately this is not an automated process, and must be done manually (explained in a section further below).
 
