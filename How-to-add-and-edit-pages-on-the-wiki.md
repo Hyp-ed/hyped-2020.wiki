@@ -8,7 +8,7 @@ Note that although the wiki is just a regular git repo, and thus has normal dire
 
 Directories are good, however, for maintaining general organization within the wiki repo. Do use them if you feel it would aid organization, but remember this has zero impact on how they are displayed on the wiki. There is a directory called `images`, in which all images should be stored. Directory structure within the `images` directory does not matter, just keep it organized. This directory can only be seen and updated if you clone the repo (GitHub only displays markdown files on the web interface). **Do not delete the `images` directory.** More detail on adding images and using them in markdown wiki pages is in the relevant section below.
 
-The sidebar, on the other hand, gives the illusion of a directory like structure in the repo. It is actually just another markdown file, named `_Sidebar.md`, which contains an indented list of links to other wiki pages. These are just links, so they can actually link to other webpages as well, not just our wiki markdown pages.
+The sidebar, on the other hand, gives the illusion of a directory like structure in the repo. It is actually just another markdown file, named `_Sidebar.md`, which contains an indented list of text or links to other wiki pages. These are just links, so they can actually link to other webpages as well, not just our wiki markdown pages.
 
 [[/images/sidebar.jpg | height = 250px]]
 
@@ -31,6 +31,7 @@ When on the web interface, navigate to the wiki page you want to edit. Click on 
 * [Root level of sidebar](url goes here)
   * [An indented link](url goes here)
   * [Use two spaces for indents](url goes here)
+* Can also just be text, doesn't have to be link!
 ```
 
 Note that since you need a url, if you add a new page, you can only really add it to the sidebar once you publish the page and get the url to it. When you delete a page though, you can delete the markdown file and delete the link from the sidebar file in the same step.
