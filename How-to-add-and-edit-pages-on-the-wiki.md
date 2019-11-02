@@ -31,7 +31,7 @@ When on the web interface, navigate to the wiki page you want to edit. Click on 
 * [Root level of sidebar](url goes here)
   * [An indented link](url goes here)
   * [Use two spaces for indents](url goes here)
-* Can also just be text, doesn't have to be link!
+* Can also just be text, doesn't have to be a link!
 ```
 
 Note that since you need a url, if you add a new page, you can only really add it to the sidebar once you publish the page and get the url to it. When you delete a page though, you can delete the markdown file and delete the link from the sidebar file in the same step.
