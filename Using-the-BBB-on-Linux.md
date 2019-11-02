@@ -133,10 +133,10 @@ This will reset your computer's memory of previous devices at that IP address an
 ```
 $ cd
 ```
-2. Type the command `ls -a` and a list of files will appear. There should be a file called `.bash_profile`. Open that file in terminal with nano:
+2. Type the command `ls -a` and a list of files will appear. There should be a file called `.bashrc`. Open that file in terminal with nano:
 ```
 $ ls -a
-$ nano .bash_profile
+$ nano .bashrc
 ```
 3. Within this script, type the following lines below the preexisting text. Make sure to replace *<insert_path_here>* with the path to the mount directory you created earlier.
 ```
@@ -152,9 +152,9 @@ alias sshfsBBB="sshfs hyped@$BBB: <insert_path_here>/mount"
 ```
 $ echo $BBB
 ```
-7. The output should be `192.168.7.2`. If not, type the following command to source the `.bash_profile` script:
+7. The output should be `192.168.7.2`. If not, type the following command to source the `.bashrc` script:
 ```
-$ source ~/.bash_profile
+$ source ~/.bashrc
 ```
 8. Congratulations! You have successfully shortcut commands for the BBB. Next time you connect to the BBB, use `sshclean`, `sshBBB`, and `sshfsBBB` instead of their longer, equivalent commands you learned above.
  
