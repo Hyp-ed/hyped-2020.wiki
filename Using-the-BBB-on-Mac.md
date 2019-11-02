@@ -1,4 +1,4 @@
-# Using the BBB for Mac
+# Using the BBB on Mac
 
 To complie your project onto the BeagleBone, you will need to learn how to connect the BBB to you Mac and mount the BBB file system onto your Mac as well. At the end of this guide, there will instructions for manipulating the bash script to avoid typing out command line functions repeatedly. 
 
