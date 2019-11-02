@@ -5,7 +5,8 @@
 * Admin Stuff
   * [Using Slack](https://github.com/Hyp-ed/hyped-2020/wiki/Using-Slack)
 * Technical Guides
-  * [Using the BBB on Linux](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Linux)
-  * [Using the BBB on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Mac)
+  * Using the BBB
+    * [Linux](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Linux)
+    * [Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Mac)
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
