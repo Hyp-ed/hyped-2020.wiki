@@ -2,10 +2,10 @@
 
 To complie your project onto the BeagleBone, you will need to learn how to connect the BBB to you Mac and mount the BBB file system onto your Mac as well. At the end of this guide, there will instructions for manipulating the bash script to avoid typing out command line functions repeatedly. 
 
-#### Connecting to the BBB via SSH
+## Connecting to the BBB via SSH
 - Username: `hyped`
 - Password: `spacex`
-1. Macs come preinstalled with SSH, but its default setting is disabled. To ensure it is enabled, run the following command in the command line. You may need to configure this manually under System Preferences->Sharing::
+1. Macs come preinstalled with SSH, but its default setting is disabled. To ensure it is enabled, run the following command in the command line.
 ```
 $ sudo systemsetup -setremotelogin on
 ```
@@ -23,33 +23,57 @@ $ ssh-keygen -R 192.168.6.2
 6. Repeat steps 3 and 4.
 7. If there is still an error or the password you typed is not accepted, please give the BBB to member of the sensors team to reconfigure the BBB.
 
-#### Mounting to the BBB
+## Mounting the BBB
 - You will be mounting the BBB file system onto your Mac, which will allow you to move the project directory and other various files onto the BBB.
-- WARNING: when running and debugging the project on the BBB (when mounted), be aware which files you are editing as files edited on the BBB will be lost when turned off. Always save changes to the project saved on your Mac.
-1. Download sshfs [here](https://osxfuse.github.io/). You will need the most up-to-date version. FUSE (OXFUSE) should
-appear under System Preferences. If not, restart your computer.
-2. Create an empty directory called `mount` in your HYPED directory on your machine.
-3. Mount the BBB onto your computer through that new directory.
-4. Clone the up-to-date repo onto the BBB directly:
-```
-$ mkdir mount
-$ sshfs hyped@192.168.6.2: <insert_path_here>/mount
-$ cd mount
-$ git clone <repo_URL>
-```
-- Note: 
-    - For Mac: 192.168.6.2
-    - For Windows/Linux: 192.168.7.2
-- WARNING:
-    - Make sure create a new branch for your feature changes on the repo and push your edits BEFORE disconneting the BBB or else your edits will be lost.
+- WARNING: when running and debugging the project on the BBB (when mounted), be aware which files you are editing as files edited on the BBB will be lost when turned off.
 
-To unmount, use the following command:
+To do this open a new terminal (on your computer, not connected to the BeagleBone) and decide where you want to put the BeagleBone. For example on my computer it is in: `/home/iain/hyped/BeagleBone/`
+
+You will want to create a directory/folder to hold the mounted file system. Change directory to where you want it to be. For example on my computer:
+
+```bash
+$ cd /home/iain/hyped
 ```
+
+Then create the directory:
+
+```bash
+$ mkdir BeagleBone
+```
+
+Once you have that done you can use the `sshfs` command to mount the BeagleBone to this directory. If `sshfs` is not installed on your computer you will need to install it. The easiest way is to use [Homebrew](https://brew.sh): ```$ brew install sshfs```. If you don't have Hombrew, install it asap, since it's by far the best and easiest way to install packages on a mac (not just for HYPED things!).
+
+The syntax for `sshfs` is as follows: 
+
+```bash
+$ sshfs user@address: /own_mount_point/
+```
+
+So I would run:
+
+```bash
+$ sshfs hyped@192.168.7.2: /home/iain/hyped/BeagleBone/
+```
+
+After entering the password you should not get any other output. You can now edit and view the files in your own text editor like you would files on your own computer as well as drag and drop files onto the BeagleBone.
+
+**Note:** The mount point must be either the absolute file path to the directory in which you want to mount the BeagleBone or the relative file path from your current directory.
+
+**Note:** Remember that the files that you mounted are still only stored on the BeagleBone and not on your computer so as soon as you power off the BeagleBone the files that were mounted there will disappear.
+
+## Unmounting the BBB
+
+To safely disconnect the BeagleBone don't unplug it right away. If you have mounted its file system then you can run the following command to safely disconnect it:
+
+```bash
 $ diskutil unmount force <path_to_mount_point>
 ```
 
+Then press the labelled power button above the usb cable to turn it off before unplugging.
 
-#### Futhermore
+
+
+## Setting up aliases
 - Typing in these commands is a pain when you need to use the BBB repeatedly. This section will teach you how to manipulate bash script on your Mac to save these various commands of this guide to your Mac.
  1. Open a new terminal and navigate to your home directory:
 ```
