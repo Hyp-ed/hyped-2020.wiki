@@ -85,7 +85,7 @@ This will reset your computer's memory of previous devices at that IP address an
 
 
 ## Setting up aliases
-- Typing in these commands is a pain when you need to use the BBB repeatedly. This section will teach you how to manipulate bash script on your Mac to save these various commands of this guide to your Mac.
+- Typing in these commands is a pain when you need to use the BBB repeatedly. This section will teach you how to manipulate bash script on your computer to save these various commands of this guide to your computer.
  1. Open a new terminal and navigate to your home directory:
 ```
 $ cd
