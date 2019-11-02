@@ -14,6 +14,7 @@ There are ways around this: installing a virtual machine, trashing your Mac for 
   <img src="./image1.png"  />
 </p>
 
+
 - Go to *Optical disk* and add your Linux subsystem image into VirtualBox:
 <p align="center">
   <img src="./image2.png"  />
