@@ -5,6 +5,8 @@ To complie your project onto the BeagleBone, you will need to learn how to conne
 ## Connecting to the BBB via SSH
 - Username: `hyped`
 - Password: `spacex`
+- BeagleBone IP Address on Linux: `192.168.6.2`
+
 1. Macs come preinstalled with SSH, but its default setting is disabled. To ensure it is enabled, run the following command in the command line.
 ```
 $ sudo systemsetup -setremotelogin on
@@ -52,7 +54,7 @@ $ sshfs user@address: /own_mount_point/
 So I would run:
 
 ```bash
-$ sshfs hyped@192.168.7.2: /home/iain/hyped/BeagleBone/
+$ sshfs hyped@192.168.6.2: /home/iain/hyped/BeagleBone/
 ```
 
 After entering the password you should not get any other output. You can now edit and view the files in your own text editor like you would files on your own computer as well as drag and drop files onto the BeagleBone.
