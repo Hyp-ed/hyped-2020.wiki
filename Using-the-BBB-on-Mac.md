@@ -43,6 +43,11 @@ $ git clone <repo_URL>
 - WARNING:
     - Make sure create a new branch for your feature changes on the repo and push your edits BEFORE disconneting the BBB or else your edits will be lost.
 
+To unmount, use the following command:
+```
+$ diskutil unmount force <path_to_mount_point>
+```
+
 
 #### Futhermore
 - Typing in these commands is a pain when you need to use the BBB repeatedly. This section will teach you how to manipulate bash script on your Mac to save these various commands of this guide to your Mac.
