@@ -67,9 +67,9 @@ Then, follow these steps:
 After this, the new drive should contain the BBB's file system. On cygwin, you can access it on path `cd /cygdrive/<your_drive_letter>`
 
 NOTE: For remote BBB, you can use:
-1. ssh -f <uun>@student.ssh.inf.ed.ac.uk -L <random-4-digit-port>:<remote_BBB_IP>:22 -N
-2. check you can ssh directly to BBB by `ssh -p <random-4-digit-port> hyped@localhost
-3. If yes, use mount folder in Windows `\\sshfs\hyped@<remote_BBB_IP>!<random-4-digit-port>\`
+1. ssh -f <uun>@student.ssh.inf.ed.ac.uk -L <random_4_digit_port>:<remote_BBB_IP>:22 -N
+2. check you can ssh directly to BBB by `ssh -p <random_4_digit_port> hyped@localhost
+3. If yes, use mount folder in Windows `\\sshfs\hyped@<remote_BBB_IP>!<random_4_digit_port>\`
 
 ## Troubleshooting:
 
