@@ -4,11 +4,11 @@
 
 ## Summary of the guide:
 
-User: `hyped`
+- User: `hyped`
 
-Password: `spacex`
+- Password: `spacex`
 
-BeagleBone IP Address: _192.168.7.2_
+- BeagleBone IP Address on Linux: `192.168.7.2`
 
 To connect via ssh:
 
