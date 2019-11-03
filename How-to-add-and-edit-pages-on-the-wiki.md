@@ -24,7 +24,7 @@ When on the web interface, navigate to the wiki page you want to delete. Click o
 When on the web interface, navigate to the wiki page you want to edit. Click on the `Edit` button next to the `New Page` button in the top right. You can also just edit the markdown file in your local repo, commit the changes, and then push that. The sidebar does not need to be updated, unless you want to change the location of the page within the sidebar, in which case read the sidebar section below.
 
 ## Updating the sidebar
-**This is important.** As explained earlier, the sidebar is simply a markdown file, named `_Sidebar.md`, containing an indented list of links. These links are primarily links to our own wiki pages, but can be to other webpages as well. Whenever you add/delete/ or change the location of a page *within* the sidebar, **you must manually** update `_Sidebar.md`. It is a simple indented list (indents are two spaces), structured like so:
+**This is important.** As explained earlier, the sidebar is simply a markdown file, named `_Sidebar.md`, containing an indented list of links. These links are primarily links to our own wiki pages, but can be to other webpages as well. Whenever you add/delete/ or change the location of a page *within* the sidebar, **you must manually** update `_Sidebar.md`. This can be done either in your cloned repo of the wiki, or by clicking the little edit button when you hover over the sidebar in the web interface. It is a simple indented list (indents are two spaces), structured like so:
 
 ```
 * [Name of link](url goes here)
