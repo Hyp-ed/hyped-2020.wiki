@@ -46,7 +46,7 @@ exit 0
 -- As you can see here, we have several devices we use on the BBB enabled here, such as SPI and ADC.
 - CAN0 is enabled in a different location `/boot/uEnv.txt'. Reference *The BBB Boot Script* for more information.
 
--- `BB_SPI0-01` , `BB-SPI1-01` and `BB-ADC` are *device tree overlays* and we use these to configure the hardware pins on these devices, i.e. `SPI1_SCLK`, `AIN0` , and even GPIO pins. `cape-hdmi-disable` and GPIO pins are discussed later in SECTION HERE!!!!
+-- `BB_SPI0-01` , `BB-SPI1-01` and `BB-ADC` are *device tree overlays* and we use these to configure the hardware pins on these devices, i.e. `SPI1_SCLK`, `AIN0` , and even GPIO pins. `cape-hdmi-disable` and GPIO pins are discussed later in _GPIO Settings and Custom Device Tree Overlays_.
 -- These overlays are downloaded onto the BBB by default, but we enable them through this script. Find these files here:
 ```
 root@beaglebone:~# ls /lib/firmware
