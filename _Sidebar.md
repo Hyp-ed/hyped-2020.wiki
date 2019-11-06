@@ -9,6 +9,7 @@
     * [Linux](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Linux)
     * [Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Mac)
     * [Windows](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Windows)
+  * [Testing](https://github.com/Hyp-ed/hyped-2020/wiki/Testing)
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
   * [Reinstall MacOS Mojave](https://github.com/Hyp-ed/hyped-2020/wiki/Reinstall-MacOs-Mojave)
