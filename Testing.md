@@ -1,3 +1,5 @@
+_this is still underdevelopment, stay tuned!_ 
+
 # Getting Started
 
 The HYPED repo is split into two sections; `/src` contains the source code, `/test/src` contains testing code.
