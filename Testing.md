@@ -10,8 +10,28 @@ This will produce a binary `testrunner` in the root directory which runs all tes
 
 # Writing Tests
 
-_TODO_
+### Example fixture test
 
 
+```c++
+/*
+ * Checks setStateMachineData correctly updates current state in hyped::data::State
+ */
+  struct stateMachineTest : public ::testing::Test {
+    protected:
+      hyped::utils::Logger _log;
+      hyped::data::StateMachine _sm;
+      Data *_d;
+      void SetUp() {
+        _d = &Data::getInstance(); 
+        _sm = _d->getStateMachineData();
+      }
+      void TearDown() {}
+  };
+  TEST_F(stateMachineTest, state_machine_init) {
+    _sm.current_state = hyped::data::State::kAccelerating;
+    _d->setStateMachineData(_sm);
+    ASSERT_EQ(_d->getStateMachineData().current_state, hyped::data::State::kAccelerating);
+  }
 
-
+```
