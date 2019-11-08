@@ -42,13 +42,13 @@ There will of course be a lot of overlap between everyone's responsibilities, an
 
 An issue we faced in previous years was that it was often unclear who was working on what and what the team would accomplish by a certain deadline. To try and combat this, we've decided to incorporate the ideas of sprints. Sprints are simply two week cycles of work, that are planned in the beginning and reviewed at the end to see how progress went.
 
-To organize all of our projects, tasks, and subtasks, we use a **backlog**. A backlog is basically one long todo list containing all tasks that need to be accomplished. Projects are not included on this backlog, as they are too high level and will not be completed nearly as frequently as tasks will be. Projects are simply to organize tasks and see how tasks in the backlog will contribute to a successful pod. Tasks are composed of subtasks, so subtasks are automatically organized in the backlog by virtue of them being attached to tasks. The backlog is from where at the beginning of each sprint, we'll select tasks that we hope to accomplish, and essentially represents tasks that are not being actively worked on or planned to be included in a sprint just yet. Bottom line, the backlog is a long todo list containing **only** tasks.
+To organize all of our projects, tasks, and subtasks, we use a **backlog**. A backlog is basically one long todo list containing all tasks that need to be accomplished. Projects are not included on this backlog, as they are too high level and will not be completed nearly as frequently as tasks will be. Projects are simply to categorize tasks and see how tasks in the backlog will contribute to a successful pod. Tasks are composed of subtasks, so subtasks are automatically organized in the backlog by virtue of them being attached to tasks. The backlog is from where at the beginning of each sprint, we'll select tasks that we hope to accomplish, and essentially represents tasks that are not being actively worked on, or not planned to be included in the current sprint. Bottom line, the backlog is a long todo list containing **only** tasks.
 
-
+To organize our work for the current sprint, we use a **sprint backlog**. Once tasks are selected from the backlog at the beginning of each sprint, explained above, they get moved over into the sprint backlog. Similar to the backlog, the sprint backlog is basically a todo list of tasks. This time, however, the sprint backlog represents a list of planned tasks to be accomplished for only the current sprint. In any given sprint, the goal is to take the tasks in the sprint backlog and make sure they are accomplished.
 
 This is the **lifecycle of a sprint**:
 
-1. Plan the work to be accomplished in the sprint, by selecting tasks and moving them into the sprint backlog
+1. Plan the work to be accomplished in the sprint, by selecting tasks from the backlog and moving them into the sprint backlog
 2. Clearly and rigorously define the subtasks for each task selected
 3. Work on accomplishing these subtasks, and consequently accomplish tasks
 4. At the end of the sprint, review how much work has been accomplished and go over any issues faced, and take these into account when planning the next sprint
