@@ -3,6 +3,7 @@
 * [Home](https://github.com/Hyp-ed/hyped-2020/wiki)
 * [How to add and edit pages on the wiki](https://github.com/Hyp-ed/hyped-2020/wiki/How-to-add-and-edit-pages-on-the-wiki)
 * Admin Stuff
+  * [Our workflow](https://github.com/Hyp-ed/hyped-2020/wiki/Our-workflow)
   * [Using Slack](https://github.com/Hyp-ed/hyped-2020/wiki/Using-Slack)
 * Technical Guides
   * Using the BBB
