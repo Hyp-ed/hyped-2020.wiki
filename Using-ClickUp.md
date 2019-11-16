@@ -46,6 +46,12 @@ Each task should contain a Deliverable field.
 
 Subtasks in ClickUp are organized within tasks. Again, because we don't have the paid version of ClickUp, it's not possible to change the different states available for subtasks, and as a result they have the same states as for tasks, as listed above. Because subtasks are such small components of work, the numerous states used for tasks are rather overkill, and the only states that are important when considering subtasks are the "Backlog" and "Closed" states. All subtasks start in the "Backlog" state, and move to the "Closed" state when done (these are such small components of work that specifying a deliverable is overkill; use your best judgement). Once all of the subtasks within a task are in the "Closed state" and the deliverable of the task is met, the entire task itself can be moved to the "Closed" state.
 
-If within your subteam you feel there is indeed a good reason to use the states other than "Backlog" and "Closed", feel free to use them, there is no restriction on doing so. Just remember the most important thing is to change the staes of the subtasks to the "Closed" state when done.
+If within your subteam you feel there is indeed a good reason to use the states other than "Backlog" and "Closed", feel free to use them, there is no restriction on doing so. Just remember the most important thing is to change the states of the subtasks to the "Closed" state when done.
 
 [[/images/subtasks.jpg]]
+
+## Asssigning people to tasks and subtasks
+
+Using the person assigning feature on ClickUp is incredibly useful, as this lets people quickly see who is responsible for what. It's also nice as it lets you filter only tasks and subtasks relevant to you, meaning you can quickly see what you need to work on.
+
+Ideally every subtask that is being worked on in a given sprint is assigned to someone. If it's a simple task that doesn't need such granular assignment, feel free to have the entire task assigned to someone. At the end of the day, how the assignments are handled isn't so important as much as just having a clear person who is responsible for the task/subtask.
