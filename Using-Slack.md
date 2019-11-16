@@ -1,5 +1,3 @@
-# Using Slack
-
 *Please read [HYPED’s Slack etiquette](https://docs.google.com/document/d/1Q-9drRWUdmQwDHJqRsrvs8IPSzBHEir-3BDXL5HvKGg/edit?usp=sharing).*
 
 *[This should be an updated list](https://docs.google.com/document/d/1R8WNaXLpnQiD2KIrMOUUVgKRE7ljKL8coHosg_Sxljc/edit?usp=sharing) of active Slack channels in HYPED.*
