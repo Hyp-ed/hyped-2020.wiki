@@ -2,7 +2,7 @@
 
 *If you haven't already read the guide on our workflow, please [read that first](https://github.com/Hyp-ed/hyped-2020/wiki/Our-workflow).*
 
-ClickUp is the tool we use to implement our workflow, and is where we track and manage our work that goes on within the software team. It helps give us an overview of who is working on what and whether we are progressing in terms of achieving our goals. The following is how we are currently planning to use ClickUp throughout the year, but this will almost certainly change as we discover what works and what doesn't. If at any point you feel the workflow or how we do things in ClickUp isn't ideal, please do not hesitate to bring that up. This is meant to help us not hinder us, and everyone has an equal say in how we do things.
+ClickUp is the tool we use to implement our workflow, and is where we track and manage our work that goes on within the software team. It helps give us an overview of who is working on what and whether we are progressing in terms of achieving our goals. The following is how we are currently planning to use ClickUp throughout the year, but this will almost certainly change as we discover what works and what doesn't. If at any point you feel the workflow or how we do things in ClickUp isn't ideal, please do not hesitate to bring that up. This is meant to help us not hinder us, and everyone has an equal say in how we do things. If anything in this guide could be changed and made better definitely let us know.
 
 ## Projects
 
