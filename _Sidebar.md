@@ -4,8 +4,9 @@
 * [How to add and edit pages on the wiki](https://github.com/Hyp-ed/hyped-2020/wiki/How-to-add-and-edit-pages-on-the-wiki)
 * Admin Stuff
   * [Our workflow](https://github.com/Hyp-ed/hyped-2020/wiki/Our-workflow)
-  * [PRs & Code reviews](https://github.com/Hyp-ed/hyped-2020/wiki/Pull-requests-&-Code-reviews)
+  * [Using ClickUp](https://github.com/Hyp-ed/hyped-2020/wiki/Using-ClickUp)
   * [Using Slack](https://github.com/Hyp-ed/hyped-2020/wiki/Using-Slack)
+  * [PRs & Code reviews](https://github.com/Hyp-ed/hyped-2020/wiki/Pull-requests-&-Code-reviews)
 * Technical Guides
   * Using the BBB
     * [Linux](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Linux)
