@@ -41,3 +41,11 @@ Each task should contain a Deliverable field.
 - Deliverable (definition of when this task is considered complete and can be moved to the "Closed" state)
 
 [[/images/task.jpg]]
+
+## Subtasks
+
+Subtasks in ClickUp are organized within tasks. Again, because we don't have the paid version of ClickUp, it's not possible to change the different states available for subtasks, and as a result they have the same states as for tasks, as listed above. Because subtasks are such small components of work, the numerous states used for tasks are rather overkill, and the only states that are important when considering subtasks are the "Backlog" and "Closed" states. All subtasks start in the "Backlog" state, and move to the "Closed" state when done (these are such small components of work that specifying a deliverable is overkill; use your best judgement). Once all of the subtasks within a task are in the "Closed state" and the deliverable of the task is met, the entire task itself can be moved to the "Closed" state.
+
+If within your subteam you feel there is indeed a good reason to use the states other than "Backlog" and "Closed", feel free to use them, there is no restriction on doing so. Just remember the most important thing is to change the staes of the subtasks to the "Closed" state when done.
+
+[[/images/subtasks.jpg]]
