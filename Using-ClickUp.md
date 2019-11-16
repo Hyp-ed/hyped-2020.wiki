@@ -14,4 +14,8 @@ You can choose to view projects in either list view or in board view, whichever 
 
 Each project should contain a **Project Manager** and **Description** field so that other people not directly involved can get a quick overview. Unfortunately, as we don't have the paid version of ClickUp, we can't make use of the feature where people can be assigned to lists, so we instead have to manually type in the name of whoever is responsible for the project.
 
+Project Template:
+- Project Manger
+- Description
+
 [[/images/project-fields.jpg]]
