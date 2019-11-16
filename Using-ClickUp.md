@@ -21,3 +21,23 @@ Each project should contain a Project Manager and Description field so that othe
 - Description
 
 [[/images/project-fields.jpg]]
+
+## Tasks
+
+Tasks in ClickUp are organized under each project. They always have a current state they are in to signify the progress of the task. All tasks start their lives in the "Backlog" state, from which they can move into the other states. Viewing the tasks in the board view may help to visualize things a bit clearer.
+
+This is the lifecycle of a task (proceed in order from top to bottom):
+- *Backlog*: All tasks start in this state. Being in the backlog means the task has not been selected to be accomplished in a sprint, and is on the backburner for the time being.
+- *Sprint Backlog*: When tasks are selected to be accomplished in the current sprint, they are put in the "Sprint Backlog" state. Being in this state means they are intended to be worked on in the current sprint, but they are not being actively worked on (yet).
+- *In Progress*: Tasks in the current sprint backlog should be moved into this state when they are actively being worked on.
+- *In Review*: Tasks should be in this state when another team member should look over the work completed and see if it's fit for being moved to the "Closed" state.
+- *Closed*: Tasks should be moved to this state when they are considered done. The definition of done will be dependent upon the specified deliverable for that task.
+
+Each task should contain a Deliverable field.
+
+<br>
+
+**Task Template**:
+- Deliverable (definition of when this task is considered complete and can be moved to the "Closed" state)
+
+[[/images/task.jpg]]
