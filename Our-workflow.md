@@ -1,5 +1,3 @@
-# Workflow
-
 In past years, we tended to work in a very ad-hoc manner with little structure, and consequently the completion dates of tasks and projects by were difficult to foresee. To combat this, this year we'd like to introduce a workflow that gives the team a bit more organization, and make it easy to plan and monitor our progress through the year. We take inspiration from Agile workflows and try to adapt it to best suit the HYPED software team, described here.
 
 The whole point of this workflow is so that we are more responsive and capable of adapting to changing requirements. If the actuation system for the brakes suddenly change, we want to be able to accommodate this change as quickly as possible. This means we build our system incrementally in small steps, and are constantly prioritizing and redefining our work to be done. Whenever we build our system incrementally, we release a MVP version of the software as defined by our predetermined release cadence.
