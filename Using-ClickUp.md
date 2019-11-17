@@ -4,7 +4,7 @@ ClickUp is the tool we use to implement our workflow, and is where we track and 
 
 ## Projects
 
-Projects in ClickUp are organized in the "Projects" folder, as indicated in the screenshot. Within this folder are lists (the ClickUp term for a collection of tasks) which represent individual projects. Click on the projects folder icon to see the tasks in every project at once, or click on invididual projects to see only the tasks for those projects. 
+Projects in ClickUp are organized in the "Projects" folder, as indicated in the screenshot. Within this folder are lists (the ClickUp term for a collection of tasks) which represent individual projects. Click on the projects folder icon to see the tasks in every project at once, or click on individual projects to see only the tasks for those projects. 
 
 [[/images/projects.jpg]]
 
@@ -22,7 +22,7 @@ Each project should contain a Project Manager and Description field so that othe
 
 ## Tasks
 
-Tasks in ClickUp are organized under each project. They always have a current state they are in to signify the progress of the task. All tasks start their lives in the "Backlog" state, from which they can move into the other states. Viewing the tasks in the board view may help to visualize things a bit clearer.
+Tasks in ClickUp are organized under each project. They always have a current state they are in to signify the progress of the task. All tasks start their lives in the "Backlog" state, from which they can move into the other states. Viewing the tasks in the board view may help visualize things a bit clearer.
 
 This is the lifecycle of a task (proceed in order from top to bottom):
 - *Backlog*: All tasks start in this state. Being in the backlog means the task has not been selected to be accomplished in a sprint, and is on the backburner for the time being.
@@ -31,7 +31,7 @@ This is the lifecycle of a task (proceed in order from top to bottom):
 - *In Review*: Tasks should be in this state when another team member should look over the work completed and see if it's fit for being moved to the "Closed" state.
 - *Closed*: Tasks should be moved to this state when they are considered done. The definition of done will be dependent upon the specified deliverable for that task.
 
-Each task should contain a Deliverable field.
+Each task should contain a Deliverable field (this is important so it is clear to those working on the task what this task is expected to accomplish).
 
 <br>
 
@@ -48,8 +48,8 @@ If within your subteam you feel there is indeed a good reason to use the states 
 
 [[/images/subtasks.jpg]]
 
-## Asssigning people to tasks and subtasks
+## Assigning people to tasks and subtasks
 
-Using the person assigning feature on ClickUp is incredibly useful, as this lets people quickly see who is responsible for what. It's also nice as it lets you filter only tasks and subtasks relevant to you, meaning you can quickly see what you need to work on.
+Using the person assigning feature on ClickUp is incredibly useful, as this lets people quickly see who is responsible for what. It's also nice as it lets you filter only tasks and subtasks relevant to you, meaning you can quickly see what you yourself need to work on.
 
-Ideally every subtask that is being worked on in a given sprint is assigned to someone. If it's a simple task that doesn't need such granular assignment, feel free to have the entire task assigned to someone. At the end of the day, how the assignments are handled isn't so important as much as just having a clear person who is responsible for the task/subtask.
+Ideally every subtask that is being worked on in a given sprint is assigned to someone. If it's a simple task that doesn't need such granular assignment, feel free to have the entire task assigned to someone. We strongly encourage people to take initiative on tasks/subtasks and assign them to themselves, rather than project managers or others assigning people to tasks. At the end of the day, how the assignments are handled isn't so important as much as just having a clear person who is responsible for the task/subtask.
