@@ -1,3 +1,7 @@
+# Git style
+
+Please make sure your commit messages are in the imperative mood and are capitalized. This helps keep our git log clean and consistent, as well as other reasons [outlined here](https://chris.beams.io/posts/git-commit/).
+
 # Pull request
 
 This part explains how you should write your code and submit it in a PR.
@@ -25,7 +29,7 @@ Think of a very short name (1-3 words) that describes the feature. This should g
 
 ## Opening the PR
 
-When opening your pull request, take your time giving it a descriptive name and a useful description. The description should provide any relevant context and background for the PR (this will usually include a ClickUp link) so it is clear what you are trying to achieve with your new code and the reviewer can check that you are actually achieving that.
+When opening your pull request, take your time giving it a descriptive name and a useful description. The description should provide any relevant context and background for the PR (this will usually include a ClickUp link) so it is clear what you are trying to achieve with your new code and the reviewer can check that you are actually achieving that. Make sure to keep the size of your PR down, as nobody wants to read through a super long PR. Ideally the *maximum* is somewhere around 500 lines (rule of thumb); use your best judgement.
 
 Once you open the PR, copy the link to it from your browser and go to slack to get everyone HYPED about your cool new feature and wanting to review it. It is your responsibility to ensure that all the code you contribute is readable and maintainable. But since you have just wrote it, you are the only person in the universe unable to do that. Hence you need to ask someone else the review the code and make sure that your future self will be able to understand it (as well as anyone else on the team).
 
