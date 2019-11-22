@@ -10,7 +10,7 @@ To run build and run our testing suite, you will need to first install CMake [ht
 
 The HYPED repo is split into two sections; `/src` contains the source code, `/test/src` contains testing code.
 
-To build the test suite, from the root of the repo, run `make testrunner`. This compiles the source code into a library, unpacks and builds the all testing libraries and compiles the test files. 
+To build the test suite, from the root of the repo, run `make testrunner`. This compiles the source code into a library, unpacks and builds the all testing libraries; compiles the test files and runs our test suite. 
 
 This will produce a binary `testrunner` in the root directory which runs all tests specified in `/test/src/Test.files`
 
