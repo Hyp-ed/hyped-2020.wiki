@@ -1,20 +1,31 @@
-_this is still underdevelopment, if you have any issues please reach out on #tech-soft-help and ping @qa-software!_ 
+_this is still underdevelopment, if you have any issues please reach out on #tech-soft-help and ping @qa-software!_
 
 # Getting Started
 
 ## Prerequesites
 
-To run build and run our testing suite, you will need to first install CMake [https://cmake.org/install/](https://cmake.org/install/). (OSX users can use homebrew; `brew install cmake`)
+To run build and run our testing suite, you will need to first install CMake [https://cmake.org/install/](https://cmake.org/install/).
+
+### OSX users
+Can use homebrew; `brew install cmake`
+### Linux/WSL
+`sudo apt install cmake`
+### Windows/Cygwin
+1. open setup.exe for Cygwin installations
+2. select `View->Full`
+3. search `cmake`
+4. select package `cmake: Cross-platform makefile generation system` in `Devel` category.
+5. finish installation
 
 Check CMake was installed by running `cmake --version`
 
-Once installed the first time you execute the tests, it will install GTest for you. 
+Once installed the first time you execute the tests, it will install GTest for you.
 
 ## Running The Tests
 
 The HYPED repo is split into two sections; `/src` contains the source code, `/test/src` contains testing code.
 
-To build the test suite, from the root of the repo, run `make testrunner`. This compiles the source code into a library, unpacks and builds the all testing libraries; compiles the test files and runs our test suite. 
+To build the test suite, from the root of the repo, run `make testrunner`. This compiles the source code into a library, unpacks and builds the all testing libraries; compiles the test files and runs our test suite.
 
 This will produce a binary `testrunner` in the root directory which runs all tests specified in `/test/src/Test.files`
 
@@ -33,7 +44,7 @@ This will produce a binary `testrunner` in the root directory which runs all tes
       hyped::data::StateMachine _sm;
       Data *_d;
       void SetUp() {
-        _d = &Data::getInstance(); 
+        _d = &Data::getInstance();
         _sm = _d->getStateMachineData();
       }
       void TearDown() {}
