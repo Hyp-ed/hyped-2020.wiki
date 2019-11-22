@@ -6,6 +6,8 @@ _this is still underdevelopment, stay tuned!_
 
 To run build and run our testing suite, you will need to first install CMake [https://cmake.org/install/](https://cmake.org/install/). (OSX users can use homebrew; `brew install cmake`)
 
+Check CMake was installed by running `cmake --version`
+
 Once installed the first time you execute the tests, it will install GTest for you. 
 
 ## Running The Tests
