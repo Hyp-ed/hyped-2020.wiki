@@ -2,6 +2,12 @@ _this is still underdevelopment, stay tuned!_
 
 # Getting Started
 
+## Prerequesites
+
+To run build and run our testing suite, you will need to first install CMake [https://cmake.org/install/](https://cmake.org/install/). Once installed the first time you execute the tests, it will install GTest for you. 
+
+## Running The Tests
+
 The HYPED repo is split into two sections; `/src` contains the source code, `/test/src` contains testing code.
 
 To build the test suite, from the root of the repo, run `make testrunner`. This compiles the source code into a library, unpacks and builds the all testing libraries and compiles the test files. 
