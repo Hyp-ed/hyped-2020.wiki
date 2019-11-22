@@ -1,4 +1,4 @@
-_this is still underdevelopment, stay tuned!_ 
+_this is still underdevelopment, if you have any issues please reach out on #tech-soft-help and ping @qa-software!_ 
 
 # Getting Started
 
