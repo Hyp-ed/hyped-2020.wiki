@@ -1,7 +1,3 @@
-# Git style
-
-Please make sure your commit messages are in the imperative mood and are capitalized. This helps keep our git log clean and consistent, as well as other reasons [outlined here](https://chris.beams.io/posts/git-commit/).
-
 # Pull request
 
 This part explains how you should write your code and submit it in a PR.
