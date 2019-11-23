@@ -17,3 +17,4 @@
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
   * [Reinstall MacOS Mojave](https://github.com/Hyp-ed/hyped-2020/wiki/Reinstall-MacOs-Mojave)
+  * [Git Style](https://github.com/Hyp-ed/hyped-2020/wiki/Git-Style)
