@@ -21,7 +21,9 @@ Check CMake was installed by running `cmake --version`
 
 Once installed the first time you execute the tests, it will install GTest for you.
 
-# Quick start
+# Overview
+
+## TL;DR
 
 From the base directory of `hyped-2020`;
 
