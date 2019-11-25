@@ -15,7 +15,7 @@ GTest provides a number of assertions, for more detail check [here](https://gith
 
 ### Unit Test Anatomy
 
-A test fixture is a set of common test; a test fixture lets you perform a set up and tear down before each test is run, saving on repeated code.
+We recommend using _test fixtures_ when constructing your test suite. A test fixture is a set of common test; a test fixture lets you perform a set up and tear down before each test is run, saving on repeated code.
 
 If you require to get a data instance in each test, you can add this to a test fixture and it will be run before every test. If you were writing a test the function `setStateMachine`, before each test we would require an instance of the state machine. Rather than running the set up in each function, we add it to `SetUp()` which is run before each test. 
 
