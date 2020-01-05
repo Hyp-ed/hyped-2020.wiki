@@ -12,7 +12,7 @@
     * [Linux](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Linux)
     * [Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Mac)
     * [Windows](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Windows)
-  * [Testing]
+  * Testing
     * [Quick Start](https://github.com/Hyp-ed/hyped-2020/wiki/Testing)
     * [Unit Testing](https://github.com/Hyp-ed/hyped-2020/wiki/Unit-Testing)
   * [Travis Troubleshooting](https://github.com/Hyp-ed/hyped-2020/wiki/Travis-Troubleshooting)
