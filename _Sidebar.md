@@ -16,7 +16,7 @@
     * [Set Up and Running Test Suite](https://github.com/Hyp-ed/hyped-2020/wiki/Set-Up-and-Running)
     * [Unit Testing](https://github.com/Hyp-ed/hyped-2020/wiki/Unit-Testing)
   * Sensors
-    * [GpioManager: adding digital output devices] (https://github.com/Hyp-ed/hyped-2020/wiki/GpioManager:-adding-digital-output-devices)
+    * [GpioManager: adding digital output devices](https://github.com/Hyp-ed/hyped-2020/wiki/GpioManager:-adding-digital-output-devices)
   * [Travis Troubleshooting](https://github.com/Hyp-ed/hyped-2020/wiki/Travis-Troubleshooting)
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
