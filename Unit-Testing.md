@@ -11,6 +11,8 @@ We use _assertions_ in our tests to check if values are as we expect them to be.
 A basic assertion may check a binay condition;
 `ASSERT_TRUE(_data.getBrakesDeployed() == true)` or may test an equality `ASSERT_EQ(squareNumber(2), 4)`.
 
+For each unit test aim to have only one assertion. This is so that each test is only testing one thing at a time, making it easier to hone in on what exactly is failing. 
+
 GTest provides a number of assertions, for more detail check [here](https://github.com/google/googletest/blob/master/googletest/docs/primer.md#assertions). 
 
 ### Unit Test Anatomy
