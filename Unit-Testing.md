@@ -25,7 +25,8 @@ We can also perform actions after each test using `TearDown`; this may include r
 
 ```cpp
 /*
- * Checks setStateMachineData correctly updates current state in hyped::data::State
+ * Checks setStateMachineData correctly updates current
+ * state in hyped::data::State
  */
 
   struct stateMachineTest : public ::testing::Test {
@@ -43,18 +44,22 @@ We can also perform actions after each test using `TearDown`; this may include r
   };
 
   // Define tests
-  // Test when we set our state to a valid state, it reflects in the data instance
+  // Test when we set our state to a valid state,
+  // it reflects in the data instance
   TEST_F(stateMachineTest, state_machine_set_to_normal) {
     _sm.current_state = hyped::data::State::kAccelerating;
     _d->setStateMachineData(_sm);
-    ASSERT_EQ(_d->getStateMachineData().current_state, hyped::data::State::kAccelerating);
+    ASSERT_EQ(_d->getStateMachineData().current_state,
+              hyped::data::State::kAccelerating);
   }
 
-  // Test when we set our state to an invalid state, it fails the pod 
+  // Test when we set our state to an invalid state, it fails
+  // the pod 
   TEST_F(stateMachineTest, state_machine_set_to_incorrect) {
     _sm.current_state = hyped::data::State::InvalidState;
     _d->setStateMachineData(_sm);
-    ASSERT_EQ(_d->getStateMachineData().current_state, hyped::data::State::CriticalFailure);
+    ASSERT_EQ(_d->getStateMachineData().current_state,
+              hyped::data::State::CriticalFailure);
   }
 ```
 
