@@ -23,11 +23,13 @@ Once installed the first time you execute the tests, it will install GTest for y
 
 From the base directory of `hyped-2020`;
 
-`make testrunner` will run all tests specified in test/src/Test.files
+* `make testrunner` will run all tests specified in test/src/Test.files
 
-`make coverage` will run all tests **and** generate a code coverage report
+* `make coverage` will run all tests **and** generate a code coverage report
 
-`make lintall` will run the linter over all your code
+  * If not already installed run ```git clone https://github.com/linux-test-project/lcov.git```
+
+* `make lintall` will run the linter over all your code
 
 ## Running The Tests
 
