@@ -4,8 +4,8 @@ A unit test is the smallest possible test for a piece of software; each test onl
 
 ## Creating a Unit Testing File
 
-1. Go to the directory ``` hyped-2020/tst/src/#ModuleYouWishToTest# ```
-2. Create the file ``` #NameOfTest#.test.cpp ```
+1. Go to the directory ``` hyped-2020/tst/src/<ModuleYouWishToTest> ```
+2. Create the file ``` <NameOfTest>.test.cpp ```
 3. At the top of this file you must include the google test library header and if you wish to mock then the google mock library header
 4. Now go to ``` Test.files ``` which should be in ``` hyped-2020/tst/src/ ``` and add the name of the file in step 2 with its container under the sources followed by a back slash
 
