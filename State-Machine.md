@@ -1,1 +1,3 @@
-This years state machine high level design can be illustrated by the state diagram bellow:![](https://drive.google.com/open?id=1fe0nHJfKE2CknUj-ZjmBfWZHN4NzP3cV)
+This years state machine high level design can be illustrated by the state diagram bellow: 
+
+[[/images/Statemachine-diagram.png | height = 200px]]
