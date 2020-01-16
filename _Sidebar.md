@@ -19,6 +19,8 @@
     * [Static Testing](https://github.com/Hyp-ed/hyped-2020/wiki/static-testing)
   * Sensors
     * [GpioManager: adding digital output devices](https://github.com/Hyp-ed/hyped-2020/wiki/GpioManager:-adding-digital-output-devices)
+  * State Machine
+    * [High level design of Hyped software] (https://github.com/Hyp-ed/hyped-2020/wiki/State-Machine)
   * [Travis Troubleshooting](https://github.com/Hyp-ed/hyped-2020/wiki/Travis-Troubleshooting)
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
