@@ -34,3 +34,41 @@ class Mock<ClassName> : public <ClassName>
 
 ### Mocking in the C++ file
 
+In this file you can include test fixtures, individual unit tests and anything else that can be done as before but now you can also add mocks. 
+
+#### Expectations
+
+There are two main types of "assertions" for mocking
+
+```ON_CALL ```
+
+This defines what happens when a mock method is called, but doesn't imply any expectation on the method being called.
+
+```EXPECT_CALL```
+
+This defines the behaviour but also sets an expectation that the method will be called with the given arguments, for the given number of times, and in the given order. This adds a lot of constraints to the call making you more prone to missing edge cases. 
+
+You can also specify how many times you wish for a method to be called as well as what it should return and other exciting possibilities which we encourage you to explore here: https://github.com/google/googletest/blob/master/googlemock/docs/cheat_sheet.md
+
+### Mock Test Anatomy
+
+The possibilities for what you can do here are endless but the majority of the time you will be following the same template:
+
+```cpp
+TEST(<TestFixtureName>, <UnitTestName>)
+{
+  // Establish any mocks you need to use here E.g
+  MockHypedMachine hypedMachine;
+
+  // Have any calls you are using here, looking something like this
+  // EXPECT_CALL(<MockMackingTheCall>, <FunctionBeingCalled>(<Argument>)).<MANY_OPTIONAL_CONSTRAINTS>; E.g
+  EXPECT_CALL(hypedMachine, year(2020));
+
+  // Now construct whatever objects you are using for the test
+  // (If not already made in a test fixture) E.g
+  CompWinner compWinner(&hypedMachine);
+
+  // Now you have your assertions E.g
+  EXPECT_TRUE(compWinner.year(2020));
+}
+
