@@ -31,6 +31,8 @@ From the base directory of `hyped-2020`;
 
 * `make lintall` will run the linter over all your code
 
+* `make static` will run the static tests
+
 ## Running The Tests
 
 The HYPED repo is split into two sections; `/src` contains the source code, `/test/src` contains testing code.
