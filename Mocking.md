@@ -54,21 +54,71 @@ You can also specify how many times you wish for a method to be called as well a
 
 The possibilities for what you can do here are endless but the majority of the time you will be following the same template:
 
+#### Template
+<ClassTest>.test.hpp
 ```cpp
-TEST(<TestFixtureName>, <UnitTestName>)
+#include "gtest/gtest.h"
+#include "gmock/gmock.h"
+
+#include "<HeaderFileForClassToBeMocked>"
+#include "<AnyLibrariesUsedInTesting>"
+
+class Mock<MockedClass> : public <MockedClass>
 {
-  // Establish any mocks you need to use here E.g
+  public:
+    MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
+    ...
+    MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
+};
+```
+<ClassTest>.test.cpp
+```cpp
+#include "<ClassTest>.test.hpp"
+
+TEST(<TestFixtureName>, <UniqueUnitTestName>)
+{
+  // Establish any mocks you need to use here
+  Mock<MockedClass> <mockedClass>;
+
+  // Have any calls you want to test for here
+  EXPECT_CALL(<mockedClass>, <functionBeingCalled>(<Argument>)).<MANY_OPTIONAL_CONSTRAINTS>;
+
+  // Construct whatever objects you are using for the test
+  // (If not already made in a test fixture
+  <ObjectToBeTested> <objectToBeTested>(&<mockedClass>);
+
+  // Finally your assertions
+  EXPECT_TRUE(<objectToBeTested>.<functionBeingCalled>(<Argument>));
+}
+```
+
+#### Example
+compWinner.test.hpp
+```cpp
+#include "gtest/gtest.h"
+#include "gmock/gmock.h"
+
+#include "HypedMachine.hpp"
+#include "CompWinner.hpp"
+
+class MockHypedMachine : public HypedMachine
+{
+  public:
+    MOCK_METHOD(bool, year, int, (override));
+};
+```
+compWinner.test.cpp
+```cpp
+TEST(nextComp, CallsHypedMachineYear)
+{
   MockHypedMachine hypedMachine;
 
-  // Have any calls you are using here, looking something like this
-  // EXPECT_CALL(<MockMackingTheCall>, <FunctionBeingCalled>(<Argument>)).<MANY_OPTIONAL_CONSTRAINTS>; E.g
   EXPECT_CALL(hypedMachine, year(2020));
 
-  // Now construct whatever objects you are using for the test
-  // (If not already made in a test fixture) E.g
   CompWinner compWinner(&hypedMachine);
 
   // Now you have your assertions E.g
-  EXPECT_TRUE(compWinner.year(2020));
+  EXPECT_TRUE(compWinner.nextComp());
 }
-
+```
+So in the above example we are assuming there is a class called ``` HypedMachine ``` with a function called ``` year() ``` which takes in a year and returns ``` true ``` if the HypedMachine will win the competition that year. We however wish to test another class called ``` CompWinner ``` which has a function ``` nextComp() ``` - this returns true if there is a winner for the next competition. ```nextComp() ``` we are assuming goes through all the teams and will return true if at least one teams ``` year() ``` function returns true. Hence we are testing that the function ``` year() ``` in the ``` HypedMachine ``` is in fact called.  
