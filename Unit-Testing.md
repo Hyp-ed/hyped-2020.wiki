@@ -38,7 +38,29 @@ We recommend using _test fixtures_ when constructing your test suite. A test fix
 If you require to get a data instance in each test, you can add this to a test fixture and it will be run before every test. If you were writing a test the function `setStateMachine`, before each test we would require an instance of the state machine. Rather than running the set up in each function, we add it to `SetUp()` which is run before each test. 
 
 We can also perform actions after each test using `TearDown`; this may include releasing memory or resetting modules.
+#### Template
+```cpp
+struct <TestFixtureName> : public ::testing::Test {
+  protected:
+    // Add here any types you wish to use across your classes
+    <ObjectType> <object>
+    void SetUp()
+    {
+      // Here define the properties of any new types
+      <object>.<objectFunction>(<objectFunctionArgument>);
+    }
+    void TearDown() {}
+};
 
+// Tests which belong to a test fixture are labeled TEST_F
+TEST_F(<TestFixtureName>, < UniqueUnitTestName >)
+{
+  // Any assertions or further setting up needed go here
+  ASSERT_EQ(<argument1>, <argument2>);
+}
+```
+
+#### Example
 ```cpp
 /*
  * Checks setStateMachineData correctly updates current
