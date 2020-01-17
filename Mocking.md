@@ -117,7 +117,6 @@ TEST(nextComp, CallsHypedMachineYear)
 
   CompWinner compWinner(&hypedMachine);
 
-  // Now you have your assertions E.g
   EXPECT_TRUE(compWinner.nextComp());
 }
 ```
