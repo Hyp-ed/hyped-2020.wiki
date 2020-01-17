@@ -109,6 +109,7 @@ class MockHypedMachine : public HypedMachine
 ```
 compWinner.test.cpp
 ```cpp
+#include "compWinner.test.hpp"
 TEST(nextComp, CallsHypedMachineYear)
 {
   MockHypedMachine hypedMachine;
