@@ -122,3 +122,15 @@ TEST(nextComp, CallsHypedMachineYear)
 }
 ```
 So in the above example we are assuming there is a class called ``` HypedMachine ``` with a function called ``` year() ``` which takes in a year and returns ``` true ``` if the HypedMachine will win the competition that year. We however wish to test another class called ``` CompWinner ``` which has a function ``` nextComp() ``` - this returns true if there is a winner for the next competition. ```nextComp() ``` we are assuming goes through all the teams and will return true if at least one teams ``` year() ``` function returns true. Hence we are testing that the function ``` year() ``` in the ``` HypedMachine ``` is in fact called.  
+
+#### Optional Constraints
+
+Optional constraints can be powerful when used in small quantities but the more you add the more you are overfitting to certain circumstances. 
+The constraints can be added to the ``` EXPECT_CALL ``` or the ``` ON_CALL ```. E.g ``` EXPECT_CALL(<mockedClass>, <functionBeingCalled>(<Argument>)).<OPTIONAL_CONSTRAINTS> ```
+
+
+```WillOnce(testing::Return(<value>));```
+
+This ensures that the first time  ```<functionBeingCalled>``` is called it will return ```<value>```. 
+E.g. ``` EXPECT_CALL(hypedMachine, year(2020)).WillOnce(testing::Return(true)); ```.
+
