@@ -2,6 +2,8 @@
 
 To run build and run our testing suite, you will need to first install CMake [https://cmake.org/install/](https://cmake.org/install/).
 
+You also need [python2.7](https://www.python.org/downloads/release/python-2710/) (which you most likely already have). Currently, python3 is incompatible, so you do need an older version.
+
 ### OSX users
 Can use homebrew; `brew install cmake`
 ### Linux/WSL
@@ -31,7 +33,7 @@ From the base directory of `hyped-2020`;
 
 * `make lintall` will run the linter over all your code
 
-* `make static` will run the static tests
+* `make static` will run the static tests (recommend install cppcheck manually first, check static-test wiki for more info)
 
 ## Running The Tests
 
