@@ -1,4 +1,10 @@
-We use a code coverage metric to see how well our tests exercise our code. When your tests are run on Travis, we check how many lines of each files are executed by the suite. A poor test suite will test very few lines. We use _Code Cov_ to measure coverage. 
+# What is code coverage?
 
-# Code Cov 101 
+Code coverage is a measurement of how comphrehensive your test suite is. It measures the percentage of lines that your tests execute during a run.
 
+# How do I see it?
+
+*Online:* Visit this link: https://codecov.io/github/Hyp-ed/hyped-2020/. Code cov provides a cloud hosted coverage analysis; this is updated during the Travis CI PR execution. 
+
+*Locally:* Run make coverage, this will produce a html document in the `test/coverage/coverage_html` directory. Open this to see a similar report to that of Code Cov.
+ 
