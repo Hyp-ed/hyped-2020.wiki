@@ -58,15 +58,7 @@ Pass `--quiet` flag to make Cppcheck only print errors/warnings/etc.
 
 Cppcheck can detect additional errors by passing in the `--enable=<id>` flag
 These errors are broken into different levels,
-they are:
-    * all 
-    * warning
-    * style 
-    * performance
-    * portability
-    * information
-    * unusedFunction
-    * missingInclude
+they are: all , warning , style , performance , portability , information , unusedFunction , missingInclude
 
 For example, passing `--enable=unusedFunction,missingInclude` will make Cppcheck complain about, well,
 unused functions and missing includes, as well as things Cppcheck catches without the flag.
