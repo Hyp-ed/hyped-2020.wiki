@@ -17,6 +17,7 @@
     * [Unit Testing](https://github.com/Hyp-ed/hyped-2020/wiki/Unit-Testing)
     * [Mocking](https://github.com/Hyp-ed/hyped-2020/wiki/Mocking)
     * [Static Testing](https://github.com/Hyp-ed/hyped-2020/wiki/static-testing)
+    * [Code Coverage](https://github.com/Hyp-ed/hyped-2020/wiki/Code-Coverage)
   * Sensors
     * [GpioManager: adding digital output devices](https://github.com/Hyp-ed/hyped-2020/wiki/GpioManager:-adding-digital-output-devices)
   * State Machine
