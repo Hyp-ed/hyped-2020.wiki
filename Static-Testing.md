@@ -1,7 +1,7 @@
 # Static Analysis
 A static analyzer looks at code without running it. The point is to find bugs and optimizations 
 by reasoning about how the code would run, e.g. array out of bounds errors, dead pointers.
-Think compiler warnings ––except the code never has to be fully compiled
+Think compiler warnings ––except the code never has to be fully compiled.
 
 For more info: [Wikipedia Page on Static Program Analysis](https://en.wikipedia.org/wiki/Static_program_analysis)
 
@@ -14,7 +14,8 @@ For more info:    [Cppcheck website](http://cppcheck.sourceforge.net)
 And their manual: [Cppcheck Manual](http://cppcheck.sourceforge.net/manual.pdf)
 
 # Installation
-brew install cppcheck on Mac, apt-get or yum on Linux. 
+`brew install cppcheck` on Mac, 
+`sudo apt-get install cppcheck` on Linux.  (or `sudo yum install cppcheck` or other equivalent)
 See [Cppcheck website](http://cppcheck.sourceforge.net) for Windows users.
 
 # Brief Guide
@@ -33,21 +34,36 @@ the error name will be reported in square brackets e.g. [constParameter] or [var
 
 Add the error name itself to ./test/lib/cppcheck-suppress to disable that error completely
 
+
+
 # Extended Guide
 ## Cppcheck from Command Line
 Run `cppcheck` without arguments for a detailed man page.
 
-Analyze a file with `cppcheck some_file_here`
-Provide a directory instead to analyze all source and header files
+Analyze a file with `cppcheck some_file_here`.
+Provide a directory instead to analyze all source and header files.
 e.g. `cppcheck some_dir_here`
-
-
 
 By default, Cppcheck exits without error (return 0) even if there are errors/warnings etc. found
 in scanned files, as long as the static analysis process succeeds. 
 Pass `--error-exitcode=1` to change this behaviour.
 
 Pass `--quiet` flag to make Cppcheck only print errors/warnings/etc.
+
+Cppcheck can detect additional errors by passing in the `--enable=<id>` flag
+These errors are broken into different levels,
+they are:
+    - all 
+    - warning
+    - style 
+    - performance
+    - portability
+    - information
+    - unusedFunction
+    - missingInclude
+
+For example, passing `--enable=unusedFunction,missingInclude` will make Cppcheck complain about, well,
+unused functions and missing includes, as well as things Cppcheck catches without the flag.
 
 ## Error Suppression
 File names and line numbers can be specified along with error name in the supression file.
@@ -59,10 +75,23 @@ e.g. `cppcheck --suppress=variableScope:src/some_actual_file.cpp:77 ./some_actua
 As stated above, suppressions can be done from source/header files by adding 
 `// cppcheck-suppress {error name}` **ABOVE** line where an error occurs.
 Also, the `--inline-suppr` flag must be provided to Cppcheck for this to work.
-This is done automatically in the local repo, so feel free to inline suppressions.
+This is done automatically in the local repo, so feel free to use inline suppressions.
 
-## Custom Output
+As an aside, the suppression file can be in XML format, and passed in with the `--suppress-xml=<filename>.xml` flag.
+Until/unless this is used in HYPED later on, please refer to the [manual](http://cppcheck.sourceforge.net/manual.pdf) for more info.
 
-[TODO]
+## Output
 
+Due to (un)ease of installation of older versions, and the osx and Linux images used on Travis, 
+(at time of implementing Cppcheck into our checks) the output format from Cppcheck on Travis may
+not match with the output format from Cppcheck locally. 
+
+Pass in `--template=cppcheck1` flag locally in order to use the older format.
+Other templates are available as well, such as `=gcc` or `=vs` (for visual studio)
+
+Alternatively, the command line man page describes how to customize this further.
+Further details on the [Cppcheck Manual](http://cppcheck.sourceforge.net/manual.pdf).
+
+As a final note, Cppcheck can generate output in XML format with the `--xml` flag.
+Until/unless this is used in HYPED later on, please refer to the [manual](http://cppcheck.sourceforge.net/manual.pdf) for more info.
 
