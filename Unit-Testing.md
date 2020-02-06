@@ -101,4 +101,4 @@ TEST_F(<TestFixtureName>, < UniqueUnitTestName >)
   }
 ```
 
-Unit testing is great for small functions, however it does not work very well on highly coupled code (where your function depends on lots of functions); as a failure may not be attributed to your code, it may result from a failure elsewhere. To solve this we use mocking (at time of writing QA are still looking into the best method for this). 
+Unit testing is great for small functions, however it does not work very well on highly coupled code (where your function depends on lots of functions); as a failure may not be attributed to your code, it may result from a failure elsewhere. To solve this we use [mocking](https://github.com/Hyp-ed/hyped-2020/wiki/Mocking). 
