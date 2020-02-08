@@ -8,6 +8,9 @@
   * [Using Slack](https://github.com/Hyp-ed/hyped-2020/wiki/Using-Slack)
   * [PRs & Code reviews](https://github.com/Hyp-ed/hyped-2020/wiki/Pull-requests-&-Code-reviews)
 * Technical Guides
+  * Contributing
+    * [C++ Style Guide](https://hyp-ed.github.io/styleguide/)
+    * [Git Style](https://github.com/Hyp-ed/hyped-2020/wiki/Git-Style)
   * Using the BBB
     * [Linux](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Linux)
     * [Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Mac)
@@ -28,6 +31,3 @@
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
   * [Reinstall MacOS Mojave](https://github.com/Hyp-ed/hyped-2020/wiki/Reinstall-MacOs-Mojave)
-  * Style Guides
-    * [C++ Style Guide](https://hyp-ed.github.io/styleguide/)
-    * [Git Style](https://github.com/Hyp-ed/hyped-2020/wiki/Git-Style)
