@@ -31,3 +31,5 @@
   * [Install VM on Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Install-VM-on-Mac)
   * [HYPED OS for Beaglebone](https://github.com/Hyp-ed/hyped-2020/wiki/HYPED-OS-for-beaglebone)
   * [Reinstall MacOS Mojave](https://github.com/Hyp-ed/hyped-2020/wiki/Reinstall-MacOs-Mojave)
+* [Knowledge Base](https://github.com/Hyp-ed/hyped-2020/wiki/Knowledge-Base-Home)
+  * [BBB GPIO speeds](https://github.com/Hyp-ed/hyped-2020/wiki/BBB-GPIO-speeds)
