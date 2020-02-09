@@ -1,4 +1,4 @@
-![HYPED Logo](https://lh3.googleusercontent.com/fvk-MzfLeYJ-_l3KBSk_hR80vf_evHfwrCM6YCqk8lShe56QLLZg0qSeUr5Wmw71Qf5NqeUts3ggfh_W5xJC=s0)
+![HYPED Logo](https://lh5.googleusercontent.com/jWqJ2qBi7feCc8DCX6TaRmWw5IpC_7B0-0JvadA-dsXTkvdH-5wH-PrA_-6z4m2Yz2p0Ssj9g_NC-EC_6e38=s0)
 
 * [Home](https://github.com/Hyp-ed/hyped-2020/wiki)
 * [How to add and edit pages on the wiki](https://github.com/Hyp-ed/hyped-2020/wiki/How-to-add-and-edit-pages-on-the-wiki)
