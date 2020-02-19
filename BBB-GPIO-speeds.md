@@ -83,7 +83,15 @@ This is a step-by-step guide for executing the test. _**TODO:** Update it based 
 
 ### Results
 
-_**TODO:** Summarise the findings. Which frequencies have been tried and what counting errors have been observed? Any unexpected insights?_
+Only few preliminary tests have been carried out. We should add more in the future.
+
+* Polling counter, 1 busy thread, 100Hz for 10s: 2 runs, counted 804 and 797 out of 1000 pulses
+* Polling counter, 2 busy threads, 100Hz for 10s: 1 run, counted 565 out of 1000 pulses
+* Interrupt counter, 2 busy threads, 100Hz for 10s: 3 runs, counted 998, 1000 and 1000 out of 1000 pulses
+* Interrupt counter, 2 busy threads, 200Hz for 15s: 1 run, counted 3000 out of 3000 pulses
+* Interrupt counter, 2 busy threads, 200Hz for 15s, intermediate count printed twice: 1 run, counted 2992 out of 3000 pulses
+
+For reference, [this version](https://github.com/Hyp-ed/hyped-2020/blob/9199ed5f512fd5510b30d469139b5beadcdc2b5f/run/demo_gpio_counter.cpp) of the code uses `SimpleCounter` class which is the _polling counter_ above. [This version](https://github.com/Hyp-ed/hyped-2020/blob/c641ae9f95492fb857d46b428206e4f5cbb6f636/run/demo_gpio_counter.cpp) was used to test the _interrupt counter_ implementation.
 
 ## Pulse width
 
