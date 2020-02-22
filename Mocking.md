@@ -1,13 +1,13 @@
 # Why Mock?
 
-Often when testing a program you will find that there are external dependencies that you do not have access to. This can be a pain for testing as it becomes hard to tell if a test is failing due to these dependencies, so to get around this we mock those dependencies. A mock is just a simulation of another object. 
+Often when testing a program you will find that there are external dependencies that you do not have access to. This can be a pain for testing as it becomes hard to tell if a test is failing due to these dependencies, so to get around this we mock those dependencies. A mock is just a simulation of another object.
 
 ## Creating a mocking file
 
 1. Go to the directory ```hyped-2020/tst/src/<ModuleYouWishToTest>```
 2. Create the files ```<NameOfTest>.test.cpp``` and ```<NameOfTest>.test.hpp```
 3. At the top of the header file you must include both the google test and google mock librarie
-4. Now go to ```Test.files``` which should be in ```hyped-2020/tst/src/``` and add the name of the .cpp file from step 2 - with its container under the sources - followed by a backslash 
+4. Now go to ```Test.files``` which should be in ```hyped-2020/tst/src/``` and add the name of the .cpp file from step 2 - with its container under the sources - followed by a backslash
 
 #### For Example
 
@@ -17,24 +17,24 @@ If I wished to create a test file for which required mocking the config in utils
 3. At the top of ```config.test.hpp``` I have ```#include "test/gtest.h"``` and ```#include "mock/gmock.h"```
 4. Under ```SRCS := \``` I have ```utils/config.test.cpp```
 
-## Mocking Fundamentals 
+## Mocking Fundamentals
 
 ### Mocking in the Header
 
-In the header file you need to create a mock of the class/object you wish to mock. **You can only mock the functions of a class/object that are virtual!** If a function is not virtual then it means that it is an essential part of the system and you should not be mocking it. 
+In the header file you need to create a mock of the class/object you wish to mock. **You can only mock the functions of a class/object that are virtual!** If a function is not virtual then it means that it is an essential part of the system and you should not be mocking it.
 
 Template for mocking:
 ```cpp
 class Mock<ClassName> : public <ClassName>
 {
-  public:
-    MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
+ public:
+  MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
 };
 ```
 
 ### Mocking in the C++ file
 
-In this file you can include test fixtures, individual unit tests and anything else that can be done as before but now you can also add mocks. 
+In this file you can include test fixtures, individual unit tests and anything else that can be done as before but now you can also add mocks.
 
 #### Expectations
 
@@ -46,7 +46,7 @@ This defines what happens when a mock method is called, but doesn't imply any ex
 
 ```EXPECT_CALL```
 
-This defines the behaviour but also sets an expectation that the method will be called with the given arguments, for the given number of times, and in the given order. This adds a lot of constraints to the call making you more prone to missing edge cases. 
+This defines the behaviour but also sets an expectation that the method will be called with the given arguments, for the given number of times, and in the given order. This adds a lot of constraints to the call making you more prone to missing edge cases.
 
 You can also specify how many times you wish for a method to be called as well as what it should return and other exciting possibilities which we encourage you to explore here: https://github.com/google/googletest/blob/master/googlemock/docs/cheat_sheet.md
 
@@ -65,10 +65,10 @@ The possibilities for what you can do here are endless but the majority of the t
 
 class Mock<MockedClass> : public <MockedClass>
 {
-  public:
-    MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
-    ...
-    MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
+ public:
+  MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
+  ...
+  MOCK_METHOD(<ReturnType>, <MethodName>, (<Args...>), (override));
 };
 ```
 <ClassTest>.test.cpp
@@ -103,8 +103,8 @@ compWinner.test.hpp
 
 class MockHypedMachine : public HypedMachine
 {
-  public:
-    MOCK_METHOD(bool, year, int, (override));
+ public:
+  MOCK_METHOD(bool, year, int, (override));
 };
 ```
 compWinner.test.cpp
@@ -121,16 +121,16 @@ TEST(nextComp, CallsHypedMachineYear)
   EXPECT_TRUE(compWinner.nextComp());
 }
 ```
-So in the above example we are assuming there is a class called ``` HypedMachine ``` with a function called ``` year() ``` which takes in a year and returns ``` true ``` if the HypedMachine will win the competition that year. We however wish to test another class called ``` CompWinner ``` which has a function ``` nextComp() ``` - this returns true if there is a winner for the next competition. ```nextComp() ``` we are assuming goes through all the teams and will return true if at least one teams ``` year() ``` function returns true. Hence we are testing that the function ``` year() ``` in the ``` HypedMachine ``` is in fact called.  
+So in the above example we are assuming there is a class called ``` HypedMachine ``` with a function called ``` year() ``` which takes in a year and returns ``` true ``` if the HypedMachine will win the competition that year. We however wish to test another class called ``` CompWinner ``` which has a function ``` nextComp() ``` - this returns true if there is a winner for the next competition. ```nextComp() ``` we are assuming goes through all the teams and will return true if at least one teams ``` year() ``` function returns true. Hence we are testing that the function ``` year() ``` in the ``` HypedMachine ``` is in fact called.
 
 #### Optional Constraints
 
-Optional constraints can be powerful when used in small quantities but the more you add the more you are overfitting to certain circumstances. 
+Optional constraints can be powerful when used in small quantities but the more you add the more you are overfitting to certain circumstances.
 The constraints can be added to the ``` EXPECT_CALL ``` or the ``` ON_CALL ```. E.g ``` EXPECT_CALL(<mockedClass>, <functionBeingCalled>(<Argument>)).<OPTIONAL_CONSTRAINTS> ```
 
 
 ```WillOnce(testing::Return(<value>));```
 
-This ensures that the first time  ```<functionBeingCalled>``` is called it will return ```<value>```. 
+This ensures that the first time  ```<functionBeingCalled>``` is called it will return ```<value>```.
 E.g. ``` EXPECT_CALL(hypedMachine, year(2020)).WillOnce(testing::Return(true)); ```.
 
