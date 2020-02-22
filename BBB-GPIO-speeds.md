@@ -21,8 +21,9 @@ This is important for applications like counting wheel rotations.
 #### Prerequisites
 
 * BBB with code to count pulses while simulating a realistic competition load
-* A way to generate known number of pulses at various frequencies (e.g. Arduino)
-* _TODO: Update the above with what was actually used and include more items (even things like GPIO wires, resistors, breadboards,... whatever was used_
+* Arduino UNO with code to generate known number of pulses at various frequencies
+* 2 USB cables to connect to the BBB and Arduino
+* 1 GPIO jumper wire (male-male)
 
 #### Variables
 
@@ -43,21 +44,18 @@ This is important for applications like counting wheel rotations.
 
 #### Generating pulses
 
-_**TODO:** Replace this section with descriptions of the actual implementation._
-
-One option is to use Arduino to generate known number of pulses at a given frequency (since it doesn't have an OS, the timing will be much more precise than with BBB). However, we still need to verify the generated signal is as expected, especially at very high frequencies (my guess is that problems would start arising around 10 or 100 kHz range).
-
-**Inputs** to the Arduino program may consist of desired frequency and desired duration of the test. (Duration is what we really want to get right, number of pulses doesn't matter as long as we know it and can compare.) These can be hardcoded constants or inputs from buttons/potentiometers (former requires constant recompiling, latter has more involved setup in terms of wiring).
-
-The program should report the actual number of pulses sent, the actual time it took to send them, and the average frequency calculated from the two. (This helps to check that the generated signal is roughly as desired. For a more rigorous check, we can use a logic analyser (Brano has one) or an oscilloscope.)
-
-There [seems to be a way](https://arduino.stackexchange.com/questions/38553/how-do-i-generate-exact-number-of-pwm-pulses-in-arduino) to generate fixed number of pulses using PWM. This may be needed if we want to go to very high frequencies. Otherwise, it's probably easier to do something like
-```c++
-  digitalWrite(pin, LOW);
-  delayMicroseconds(half_period);
-  digitalWrite(pin, HIGH);
-  delayMicroseconds(half_period);
-```
+1. Flash the [pulse generation code](https://github.com/Hyp-ed/experiments/blob/master/PULSES/src/main.cpp) onto the Arduino
+  1. Clone the [experiments repo](https://github.com/Hyp-ed/experiments)
+  2. The [PULSES folder](https://github.com/Hyp-ed/experiments/tree/master/PULSES) is a PlatformIO project and contains
+  the pulse generation code
+  4. You can use the [PlatformIO IDE](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
+  extension for VS Code to open the project and compile and upload the code
+2. Send the "GO" command
+  * If using PlatformIO Serial Monitor, only type "GO", do not hit enter
+3. The program will output the number of pulses that it will send as well as their frequency
+4. After all the pulses are sent, the program outputs how long it took to send them and the resulting average frequency.
+This is to check that it behaves as desired.
+5. [OPTIONAL] To change the frequency or duration of an experiment, modify the [constants at the top of the file](https://github.com/Hyp-ed/experiments/blob/master/PULSES/src/main.cpp#L2)
 
 #### Counting pulses
 
