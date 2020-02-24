@@ -12,7 +12,7 @@ Code coverage is a measurement of how comphrehensive your test suite is. It meas
 
 Run `git clone https://github.com/linux-test-project/lcov.git` to clone the lcov git repo. (Be careful not to accidentally run this inside the Hyped repo., remove the lcov directory if you did)
 
-Run `cd lcov` then `make install`.
+Run `cd lcov` then `make install` on osx or `sudo make install` on Linux.
 Return to the HYPED repo. and run `make coverage`. 
 
 ### Missing Modules
