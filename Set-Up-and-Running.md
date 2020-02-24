@@ -29,11 +29,12 @@ From the base directory of `hyped-2020`;
 
 * `make coverage` will run all tests **and** generate a code coverage report
 
-  * If not already installed run ```git clone https://github.com/linux-test-project/lcov.git```
+  * If not already installed run ```git clone https://github.com/linux-test-project/lcov.git``` outside of HYPED repo. followed by `cd lcov` and `make install`. Consult the Coverage wiki page incase of missing modules errors.
 
 * `make lintall` will run the linter over all your code
 
-* `make static` will run the static tests (recommend install cppcheck manually first, check static-test wiki for more info)
+* `make static` will run the static tests 
+  * (recommend to install cppcheck manually first, check static-test wiki for more info)
 
 ## Running The Tests
 
