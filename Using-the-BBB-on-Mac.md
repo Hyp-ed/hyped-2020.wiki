@@ -2,7 +2,7 @@
 
 **Note:** To connect to the BeagleBone from your computer the BeagleBone must have its operating system installed already. If this is not the case then please follow the guide for that first before continuing.
 
-To compile your project onto the BeagleBone, you will need to learn how to connect the BBB to your Mac and mount the BBB file system onto your Mac as well. At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly. 
+To compile your project onto the BeagleBone, you will need to learn how to connect the BBB to your Mac and mount the BBB file system onto your Mac as well. At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly. Also, check out the guide on using the [crosscompiler here](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-Mac-crosscompiler-for-the-BBB) to make compiling easier and faster.
 
 ## Connecting to the BBB via SSH
 - Username: `hyped`
