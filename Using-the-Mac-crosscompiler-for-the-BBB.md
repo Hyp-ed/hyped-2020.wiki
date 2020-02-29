@@ -1,9 +1,9 @@
 # Mac Crosscompiler for the BBB
 
 ### Using the crosscompiler
-1. In your `hyped-2020` directory (make sure your current directory is `hyped-2020` as the script relies on relative pathnames), run the `install-mac-cc.sh` script:
+1. Rrun the `install-mac-cc.sh` script located in the `utils/` directory:
 ```
-$ ./install-mac-cc.sh
+$ ./utils/install-mac-cc.sh
 ```
 2. If all goes well, now you can simply pass `CROSS=1` while using the makefile and the resulting binary should be able to be executed on the beaglebone! You might need to run `make clean` before compiling for the beaglebone.
 ```
