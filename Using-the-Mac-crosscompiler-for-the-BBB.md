@@ -1,7 +1,7 @@
 # Mac Crosscompiler for the BBB
 
 ### Using the crosscompiler
-1. Rrun the `install-mac-cc.sh` script located in the `utils/` directory:
+1. Run the `install-mac-cc.sh` script located in the `utils/` directory:
 ```
 $ ./utils/install-mac-cc.sh
 ```
