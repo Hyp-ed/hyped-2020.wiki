@@ -1,7 +1,7 @@
 # Mac Crosscompiler for the BBB
 
 ### Using the crosscompiler
-1. In your `hyped-2020` directory, run the `install-mac-cc.sh` script:
+1. In your `hyped-2020` directory (make sure your current directory is `hyped-2020` as the script relies on relative pathnames), run the `install-mac-cc.sh` script:
 ```
 $ ./install-mac-cc.sh
 ```
