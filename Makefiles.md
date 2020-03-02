@@ -1,10 +1,10 @@
 # Makefiles
 
-This page explains the structure of our makefiles as well as the general Makefile syntax.
+This page explains the structure of our makefiles as well as the general Makefile syntax. It is formatted as FAQs so please be encouraged to add/suggest more questions.
 
 ## Basic usage
 
-* What are the basic configuration options? (`MAIN`, `NOLINT`, `VERBOSE`, `CROSS`,...)
+#### What are the basic configuration options and what do they do? (`MAIN`, `VERBOSE`,...)
 ```
 TARGET  := hyped          # define the binary name to compile into
 MAIN    := run/main.cpp   # define application entry point
@@ -15,13 +15,13 @@ RELEASE := 0
 ```
 There are found at the top of `Makefile`. Users are free to modify these variables to generate their specific setup.
 
-* What are the most important targets
+#### What are the most important targets?
 ```
 make        # compile the main stuff
 make lint   # checks code style of the src/ folder
 make test   # compiles and runs the collection of unit tests
 ```
-* How/when to use `-j` option. Are there any other useful flags?
+#### How/when do I use the `-j` option?
 
 Run `make -j` to run multiple Makefile targets in parallel. For example, when compiling the code base, individual `.cpp` files can be compiled independently. This speeds up the overall compilation process, provided the hardware you are running on actually has parallel execution units/cores.
 
@@ -30,8 +30,6 @@ It is recommended to run `make -j4` to limit the number of parallel jobs to 4. O
 DO NOT use `-j` on `BBB`. Unfortunately, `BBB` is a single core machine with limited memory. Running parallel jobs does not yield compilation speedup. Furthermore, if too many jobs are run, build might just crash.
 
 ## Common modifications
-
-Where do we expect some modifications to be needed? ("If you want to do achieve X, do Y." kind of thing)
 
 Most users should only need to modify the few variables at the top of `Makefile`.
 
@@ -43,7 +41,7 @@ Another makefile script, `utils/build/libs.mk` defines libraries to be used by t
 
 ## Our structure
 
-Where are all the makefiles? What are the different makefiles for?
+> Where are all the makefiles? What are the different makefiles for?
 
 There is a single `Makefile` that serves as a entry point for building stuff. It includes several supporting makefile scripts. These live in the `utils/build/` folder. These are:
 * `config.mk ` - generic configurations used by everyone
@@ -53,43 +51,46 @@ There is a single `Makefile` that serves as a entry point for building stuff. It
 
 ## Makefile syntax
 
-* Basic structure: targets, dependencies, recipes
+#### What is the basic structure of a Makefile?
+
+Makefile is a collection of recipes (series of steps) to generate targets (files). Each recipe looks something like this:
 ```
 targets : prerequisites
   command
   command
   command
+  ...
 ```
-Makefile is a collection of recipes (series of steps) to generate targets.
 
-A recipe for a target is run whenever the target file does not exist or whenever any of its prerequisites changes. Prerequisites can be other makefile targets or file. File prerequisites are regarded as *changed* when the timestamp is changed from what the makefile remembers since last time it checked. This implies, whenever the file is modified.
+A recipe for a _target_ is run whenever the _target file_ does not exist or whenever any of the target's _prerequisites_ changes. _Prerequisites_ can be other makefile targets or files. File prerequisites are regarded as *changed* when the timestamp is changed from what the makefile remembers since last time it checked. This implies, whenever the file is modified.
 
-Note, every command is run as a new shell script. Shell variables do not carry over between multiple commands, even within the same recipe.
+Note, every _command_ is run as a new shell script. Shell variables do not carry over between multiple commands, even within the same recipe.
 
-* Indentation, tabs/spaces
+#### Indentation, tabs/spaces
 
 By default, Makefiles use tabs for indentation of commands in recipes. However, we like spaces in HYPED, so you should use spaces everywhere.
 
-* Variables: how do we declare and use them?
+#### Variables: how do we declare and use them?
 
 Makefile variables are a bit different from shell/environment variables. Do not use them interchangeably.
 
-Variables do not have a naming scheme/case. The convention is to use UPPER_CASE. Defining variables is as simple as `VAR = <value>`. Using a variable can be done by `TEMP = $(DEFINED_VARIABLE)`. If variables are not defined, they return empty value when used.
+Variables do not have a naming scheme/case. The convention is to use `UPPER_CASE`. Defining variables is as simple as `VAR = <value>`. Using a variable can be done by `TEMP = $(DEFINED_VARIABLE)`. If variables are not defined, they return empty value when used.
 
 Makefile can specify default values for variables. However, these are overwritten by any runtime definition, e.g. `make CROSS=1` will use `CROSS=1` even if the makefile defines `CROSS=0`.
 
-* Difference/relationship between `=`, `:=` and `+=`. Are there any other related symbols?
+#### What's the difference/relationship between `=`, `:=` and `+=`?
 
 `=` is an expansion assignment, that get copy pasted to place where the variable is used, think `#define` macros in `c++`
 
 `:=` is a value assignment, that stores the value on the right into the variable exactly at the place you write it
 
 `+=` is an append value assignment, so `TEMP += new_val` is equivalent to `TEMP := $(TEMP) new_val`
-* What does it mean when there is nothing on the right
+
+#### What does it mean when there is nothing on the right hand side of `=`?
 
 `TEMP=` is actually just assigning empty nothing, so this is semantically unnecessary. However, it might be a good thing to indicate that such a variable might be defined and used later on by some recipes.
 
-* What is `$@`, `$*` and `$<`? Are there any similar ones?
+#### What is `$@`, `$*` and `$<`? Are there any similar ones?
 
 `$@` is an *automatic* variable, target name.
 
@@ -99,7 +100,7 @@ Makefile can specify default values for variables. However, these are overwritte
 
 There are a few (3) [others](https://riptutorial.com/makefile/example/21469/automatic-variables).
 
-* There is something about percentage sign. E.g. `%.o` Is it some wildcard? Are there other wildcards?
+#### What's up with the percentage sign? E.g. in `%.o`.
 
 `%` is a placeholder that can match the same value at different places. This is a good opportunity for a demo. This is how we compile the main binary (after some variable expansion, only approximately):
 
@@ -107,24 +108,25 @@ There are a few (3) [others](https://riptutorial.com/makefile/example/21469/auto
 # to generate the hyped binary, we depend on compiling the individual object files
 hyped : bin/run/main.o  bin/navigation/navigation.o bin/propulsion/can/can_sender.o bin/propulsion/can/fake_can_endpoint.o bin/propulsion/can/fake_can_sender.o ...
   echo Linking into into $@   # expands into "echo Linking into hyped"
-  g++ -o $@ $^                # expands into "g++ -o hyped <all objects/prerequisites>
+  g++ -o $@ $^                # expands into "g++ -o hyped <all objects/prerequisites>"
 
 # to generate the individual object files, we use pattern rules
 bin/%.o : src/%.cpp
-  echo Compiling $<           # expands into "echo Compiling <source file>
-  g++ -c -o $@ $<             # expands into "g++ -c -o <object file> <source file>
+  echo Compiling $<           # expands into "echo Compiling <source file>"
+  g++ -c -o $@ $<             # expands into "g++ -c -o <object file> <source file>"
 ```
 
-* How does `include` work? Does it just "copy" over the contents of the included file or does it do something smarter?
+#### How does `include` work? Does it just "copy" over the contents of the included file or does it do something smarter?
 
-I always see it just like `#include` in c++. Just copy-past the makefile script in.
+I always see it just like `#include` in c++. Just copy-paste the makefile script in.
 
-* What does `define <...> endef` do?
-* What's `.PHONY`?
+#### What does `define <...> endef` do?
+
+#### What's `.PHONY`?
 
 Makefile targets are usually files that the makefile generates as a result of compilation. This means running `make clean` will check if a file `clean` exists, and will run the recipe if the file is not there. This means, if we create a file `clean`, then `make clean` will actually do nothing. `.PHONY: clean` is used to still run the recipe. It tells the makefile that this target is not a file but should be run always.
 
-* What are `shell`, `call`, `foreach`, `findstring`, `info`, `warning`, `patsubst` and `dir`?
+#### What are `shell`, `call`, `foreach`, `findstring`, `info`, `warning`, `patsubst` and `dir`?
 
 `shell` - run commands using the shell environment
 
