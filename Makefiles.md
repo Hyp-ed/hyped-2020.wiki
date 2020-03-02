@@ -27,7 +27,7 @@ Run `make -j` to run multiple Makefile targets in parallel. For example, when co
 
 It is recommended to run `make -j4` to limit the number of parallel jobs to 4. Otherwise, too many parallel jobs might fight for the CPUs, resulting in sub-par compilation time.
 
-DO NOT use `-j` on `BBB`. Unfortunatelly, `BBB` is a single core machine with limited memory. Running parallel jobs does yield compilation speedup. Furthermore, if too many jobs are run, build might just crash.
+DO NOT use `-j` on `BBB`. Unfortunately, `BBB` is a single core machine with limited memory. Running parallel jobs does not yield compilation speedup. Furthermore, if too many jobs are run, build might just crash.
 
 ## Common modifications
 
@@ -37,7 +37,7 @@ Most users should only need to modify the few variables at the top of `Makefile`
 
 To modify any of these variables, it is enough to override them when running make. For example, `make MAIN=run/demo1.cpp CROSS=1` will compile the code base with a `demo1.cpp` entry point and will use a cross compiler (if installed).
 
-Some useful modifications can be also found in `utils/build/build.mk`. Here, you can change optimisation options, compiler, or linking flags if you require some extra libraties.
+Some useful modifications can be also found in `utils/build/build.mk`. Here, you can change optimisation options, compiler, or linking flags if you require some extra libraries.
 
 Another makefile script, `utils/build/libs.mk` defines libraries to be used by the main source code. The script defines installation targets for the libraries, and registers them with the rest of the build infrastructure by appending the `DEPENDENCIES` variable.
 
@@ -62,13 +62,13 @@ targets : prerequisites
 ```
 Makefile is a collection of recipes (series of steps) to generate targets.
 
-A recipe for a target is run whenever the target file does not exist or whenever any of its prerequisites changes. Preprequisites can be other makefile targets or file. File prerequisites are regarded as *changed* when the timestamp is changed from what the makefile remembers since last time it checked. This implies, whenever the file is modified.
+A recipe for a target is run whenever the target file does not exist or whenever any of its prerequisites changes. Prerequisites can be other makefile targets or file. File prerequisites are regarded as *changed* when the timestamp is changed from what the makefile remembers since last time it checked. This implies, whenever the file is modified.
 
-Note, every command is run as a new shell script. Shell variables do not cary over between multiple commands, even within the same recipe.
+Note, every command is run as a new shell script. Shell variables do not carry over between multiple commands, even within the same recipe.
 
 * Indentation, tabs/spaces
 
-By default, Makefiles use tabs for indentation of commands in reciped. However, we like spaces in HYPED, so you should use spaces everywhere.
+By default, Makefiles use tabs for indentation of commands in recipes. However, we like spaces in HYPED, so you should use spaces everywhere.
 
 * Variables: how do we declare and use them?
 
@@ -101,10 +101,10 @@ There are a few (3) [others](https://riptutorial.com/makefile/example/21469/auto
 
 * There is something about percentage sign. E.g. `%.o` Is it some wildcard? Are there other wildcards?
 
-`%` is a placeholder that can match the same value at different places. This is a good opporunity for a demo. This is how we compile the main binary (after some variable expansion, only approximately):
+`%` is a placeholder that can match the same value at different places. This is a good opportunity for a demo. This is how we compile the main binary (after some variable expansion, only approximately):
 
 ```
-# to generate the hyped binary, we depend on compiling the indicidual object files
+# to generate the hyped binary, we depend on compiling the individual object files
 hyped : bin/run/main.o  bin/navigation/navigation.o bin/propulsion/can/can_sender.o bin/propulsion/can/fake_can_endpoint.o bin/propulsion/can/fake_can_sender.o ...
   echo Linking into into $@   # expands into "echo Linking into hyped"
   g++ -o $@ $^                # expands into "g++ -o hyped <all objects/prerequisites>
@@ -122,7 +122,7 @@ I always see it just like `#include` in c++. Just copy-past the makefile script 
 * What does `define <...> endef` do?
 * What's `.PHONY`?
 
-Makefile targets are usually file that the makefile generates as a result of compilation. This means running `make clean` will check if a file `clean` exists, and will run the recipe if the file in not there. This means, if we create a file `clean`, then `make clean` will actually do nother. `.PHONY: clean` is used to still run the recipe. It tells the makefile that this target is not a file but should be run always.
+Makefile targets are usually files that the makefile generates as a result of compilation. This means running `make clean` will check if a file `clean` exists, and will run the recipe if the file is not there. This means, if we create a file `clean`, then `make clean` will actually do nothing. `.PHONY: clean` is used to still run the recipe. It tells the makefile that this target is not a file but should be run always.
 
 * What are `shell`, `call`, `foreach`, `findstring`, `info`, `warning`, `patsubst` and `dir`?
 
@@ -138,7 +138,7 @@ Makefile targets are usually file that the makefile generates as a result of com
 
 `warning` / `error` - print something, error also fails running the make command
 
-`patsubst` - path substitution, handly for changing src/path/to/file to bin/debug/path/to/file
+`patsubst` - path substitution, handy for changing `src/path/to/file` to `bin/debug/path/to/file`
 
 `dir` - get directory of a file
 
