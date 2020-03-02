@@ -13,7 +13,9 @@ NOLINT  := 0              # set to 1 to prevent linting the code
 VERBOSE := 0              # set to 1 to print all commands Makefile runs
 RELEASE := 0
 ```
-There are found at the top of `Makefile`. Users are free to modify these variables to generate their specific setup.
+These are found at the top of `Makefile`. Users are free to modify these variables to generate their specific setup.
+
+As explained [below](#variables-how-do-we-declare-and-use-them), you don't need to edit the `Makefile` to change the options. Just add the assignment to your `make` command. For example `make CROSS=1` to cross-compile the default main.
 
 #### What are the most important targets?
 ```
@@ -51,9 +53,12 @@ There is a single `Makefile` that serves as a entry point for building stuff. It
 
 ## Makefile syntax
 
+This section gives a quick overview of _some_ aspects of makefiles. 
+More useful details, tutorials, documentation about Makefile can be found [HERE](https://makefiletutorial.com/).
+
 #### What is the basic structure of a Makefile?
 
-Makefile is a collection of recipes (series of steps) to generate targets (files). Each recipe looks something like this:
+Makefile is a collection of _recipes_ (series of steps; also called _rules_) to generate _targets_ (files). Each recipe looks something like this:
 ```
 targets : prerequisites
   command
@@ -144,6 +149,4 @@ Makefile targets are usually files that the makefile generates as a result of co
 
 `dir` - get directory of a file
 
-More interesting functions, if/else, text processing, [HERE](https://www.gnu.org/software/make/manual/html_node/Functions.html)
-
-More details, tutorials, documentation about Makefile can be found [HERE](https://makefiletutorial.com/).
+More details, as well as other interesting functions, if/else, text processing can be found [HERE](https://www.gnu.org/software/make/manual/html_node/Functions.html)
