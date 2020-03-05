@@ -80,15 +80,11 @@ The the rest of the overhead is taken care of by the macros, and so now the inte
 
 ### Setting up the implementations:
 
-**Next**, within the .cpp file for each implementation (but outside of the class declaration) provide a helper function that calls the implementation's constructor. It must then be registered with the interface factory passing the name and helper function.
+**Next**, within the .cpp file for each implementation provide a helper function that calls the implementation's constructor. It must then be registered with the interface factory passing the name and helper function.
 
 This is demonstrated in the code for Implementation1:
 
 ```c++
-class Implementation1 : public DemoInterface {
-  ...
-};
-
 namespace {
 // this is how the config system will create the instance of Implementation1
 DemoInterface* createImplementation1()
