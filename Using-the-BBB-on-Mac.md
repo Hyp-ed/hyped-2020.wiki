@@ -108,3 +108,6 @@ $ source ~/.bash_profile
 ```
 8. Congratulations! You have successfully shortcut commands for the BBB. Next time you connect to the BBB, use `sshclean`, `sshBBB`, and `sshfsBBB` instead of their longer, equivalent commands you learned above.
  
+## Connecting to the internet on the beaglebone
+
+Check this link out -> https://superuser.com/a/1164628
