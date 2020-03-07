@@ -45,13 +45,13 @@ This is important for applications like counting wheel rotations.
 #### Generating pulses
 
 1. Flash the [pulse generation code](https://github.com/Hyp-ed/experiments/blob/master/PULSES/src/main.cpp) onto the Arduino
-  1. Clone the [experiments repo](https://github.com/Hyp-ed/experiments)
-  2. The [PULSES folder](https://github.com/Hyp-ed/experiments/tree/master/PULSES) is a PlatformIO project and contains
-  the pulse generation code
-  4. You can use the [PlatformIO IDE](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
-  extension for VS Code to open the project and compile and upload the code
+   1. Clone the [experiments repo](https://github.com/Hyp-ed/experiments)
+   2. The [PULSES folder](https://github.com/Hyp-ed/experiments/tree/master/PULSES) is a PlatformIO project and contains
+   the pulse generation code
+   3. You can use the [PlatformIO IDE](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
+   extension for VS Code to open the project and compile and upload the code
 2. Send the "GO" command
-  * If using PlatformIO Serial Monitor, only type "GO", do not hit enter
+   * If using PlatformIO Serial Monitor, only type "GO", do not hit enter
 3. The program will output the number of pulses that it will send as well as their frequency
 4. After all the pulses are sent, the program outputs how long it took to send them and the resulting average frequency.
 This is to check that it behaves as desired.
@@ -59,23 +59,29 @@ This is to check that it behaves as desired.
 
 #### Counting pulses
 
-_**TODO:** Replace this section with descriptions of the actual implementation._
+1. Check out the [sns-gpio_encoder_test](https://github.com/Hyp-ed/hyped-2020/tree/sns-gpio_encoder_test) branch in the
+hyped-2020 repo. The counter is implemented in [`run/demo_gpio_counter.cpp`](https://github.com/Hyp-ed/hyped-2020/blob/sns-gpio_encoder_test/run/demo_gpio_counter.cpp).
+   * [This version (c641ae9)](https://github.com/Hyp-ed/hyped-2020/blob/c641ae9f95492fb857d46b428206e4f5cbb6f636/run/demo_gpio_counter.cpp)
+   of `run/demo_gpio_counter.cpp` was used to test the interrupt-based counting.
+   * [This version (9199ed5)](https://github.com/Hyp-ed/hyped-2020/blob/9199ed5f512fd5510b30d469139b5beadcdc2b5f/run/demo_gpio_counter.cpp)
+   of `run/demo_gpio_counter.cpp` was used to test the simple GPIO polling based counting.
+2. You can modify the number of busy threads by chnging the [`kNumWorkers`](https://github.com/Hyp-ed/hyped-2020/blob/sns-gpio_encoder_test/run/demo_gpio_counter.cpp#L23) constant. This makes it harder for BBB to count but makes the test
+more realistic (the BBB will need to be doing a lot of other stuff).
 
-This could be implemented in a `run/test_gpio_read_speed.cpp` or something. In the most important case, we want to simulate a realistic load on the BBB so we should do everything that `run/main.cpp` does. Additionally, we can also run the counter alone without any other load, or we can add a thread with a simple infinite loop in it that would keep the CPU load at 100%.
-
-The [stripe counter implementation](https://github.com/Hyp-ed/hyped-2020/blob/develop/src/sensors/gpio_counter.hpp) from previous years might be useful.
+(The interrupt-based counting uses the [stripe counter implementation](https://github.com/Hyp-ed/hyped-2020/blob/develop/src/sensors/gpio_counter.hpp) from previous years.)
 
 #### Test execution
 
-This is a step-by-step guide for executing the test. _**TODO:** Update it based on the actual implementations of the stuff discussed above.It's just a proposal/example for now._
+This is a step-by-step guide for executing the test.
 
-1. Make sure the Arduino has the appropriate sketch flashed to it [_**TODO:** add link_]
+1. Make sure the Arduino has the appropriate sketch flashed to it (see [Generating pulses](#generating-pulses) above)
 2. Power on the BBB
-3. Make sure the BBB has the `./hyped` executable compiled from correct `MAIN`
-4. [_**TODO:** wiring instructions_]
-5. Power on the Arduino (and wait until the output is stable (i.e. no pulses are being sent)?)
-6. Start the `./hyped` executable
-7. Trigger the sending of pulses from Arduino [_**TODO:** How exactly? e.g. reset button or other input_]
+3. Make sure the BBB has the `./hyped` executable compiled from correct `MAIN` (see [Counting pulses](#counting-pulses) above)
+4. Connect pin 67 (or whatever [`kPin`](https://github.com/Hyp-ed/hyped-2020/blob/sns-gpio_encoder_test/run/demo_gpio_counter.cpp#L24) is) on the BBB to pin 3 (or whatever [`PIN`](https://github.com/Hyp-ed/experiments/blob/master/PULSES/src/main.cpp#L4)
+is) on the Arduino.
+5. Power on the Arduino (and wait a few seconds for stuff to stop blinking)
+6. Start the `./hyped` executable and follow the instructions it gives you.
+7. Trigger the sending of pulses from Arduino (see [Generating pulses](#generating-pulses) above)
 8. Check whether the BBB counted all pulses. If so, increase the frequency on the Arduino and repeat steps 5-8
 9. Record the highest frequency that worked and the one that did not
 
