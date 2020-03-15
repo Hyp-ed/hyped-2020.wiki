@@ -160,3 +160,9 @@ Makefile targets are usually files that the makefile generates as a result of co
 `dir` - get directory of a file
 
 More details, as well as other interesting functions, if/else, text processing can be found [HERE](https://www.gnu.org/software/make/manual/html_node/Functions.html)
+
+#### What is the line [`DEPFLAGS  = -MT $@ -MMD -MP -MF $(OBJS_DIR)/$*.d`]() in [`build.mk`]()?
+
+This is to let `make` know what needs to be recompiled. When you modify a header file, you really should recompile all object files that depend on the header file. This means not only `.cpp` files including the header file, but `.cpp` file including other headers that can eventually include the modified header file. Since the dependency tree is hard to track (for makefile), and is language (c++) specific, `DEPFLAGS` are passed to the compiler to generate those `.d` files. Those `.d` are formatted such, that they create dependency targets when included into Makefile. We include all of those in [`Makefile`, line 92](): `-include $(OBJS:.o=.d)`.
+
+The `-M<...>` options are magic I do not entirely understand, but it works :)
