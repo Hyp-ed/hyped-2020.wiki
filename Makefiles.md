@@ -53,7 +53,7 @@ There is a single `Makefile` that serves as a entry point for building stuff. It
 
 ## Makefile syntax
 
-This section gives a quick overview of _some_ aspects of makefiles.
+This section gives a quick overview of _some_ aspects of makefiles. 
 More useful details, tutorials, documentation about Makefile can be found [HERE](https://makefiletutorial.com/).
 
 #### What is the basic structure of a Makefile?
@@ -73,8 +73,7 @@ Note, every _command_ is run as a new shell script. Shell variables do not carry
 
 #### Indentation, tabs/spaces
 
-By default, Makefiles use tabs for indentation of commands in recipes.
-This is hard to change portably, so we are stuck with it.
+By default, Makefiles use tabs for indentation of commands in recipes. However, we like spaces in HYPED, so you should use spaces everywhere.
 
 #### Variables: how do we declare and use them?
 
@@ -127,15 +126,6 @@ bin/%.o : src/%.cpp
 I always see it just like `#include` in c++. Just copy-paste the makefile script in.
 
 #### What does `define <...> endef` do?
-Similarly to `bash`, we can create functions in `Makefiles`.
-The best example can be found in `Makefile:53:`
-```
-define echo_var
-  @echo $(1) = $($1)
-endef
-```
-Here, `echo_var` is a function that takes one argument and does stuff with it.
-We can call the function by `$(call echo_var,UNAME)`.
 
 #### What's `.PHONY`?
 
@@ -160,3 +150,9 @@ Makefile targets are usually files that the makefile generates as a result of co
 `dir` - get directory of a file
 
 More details, as well as other interesting functions, if/else, text processing can be found [HERE](https://www.gnu.org/software/make/manual/html_node/Functions.html)
+
+#### What is the line [`DEPFLAGS  = -MT $@ -MMD -MP -MF $(OBJS_DIR)/$*.d`]() in [`build.mk`]()?
+
+This is to let `make` know what needs to be recompiled. When you modify a header file, you really should recompile all object files that depend on the header file. This means not only `.cpp` files including the header file, but `.cpp` file including other headers that can eventually include the modified header file. Since the dependency tree is hard to track (for makefile), and is language (c++) specific, `DEPFLAGS` are passed to the compiler to generate those `.d` files. Those `.d` are formatted such, that they create dependency targets when included into Makefile. We include all of those in [`Makefile`, line 92](): `-include $(OBJS:.o=.d)`.
+
+The `-M<...>` options are magic I do not entirely understand, but it works :)
