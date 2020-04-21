@@ -24,3 +24,7 @@ $ ./hyped
 ```
 
 That's all folks!
+
+### More details
+
+Check out the links [here](https://github.com/Hyp-ed/mac-crosscompiler).
