@@ -59,7 +59,7 @@ If you are prompted with an error message (something along the lines of "SOMEONE
 
 
 ## Step 2: Mounting the file system
-- You will be mounting the BBB file system onto your Mac, which will allow you to move the project directory and other various files onto the BBB.
+You will be mounting the BBB file system onto your Mac, which will allow you to move the project directory and other various files onto the BBB.
 - WARNING: when running and debugging the project on the BBB (when mounted), be aware which files you are editing as files edited on the BBB will be lost when turned off.
 
 To do this, launch a new terminal (on your computer and is not connected to the BeagleBone) and decide where you want to put the BBB. For example, on my computer, it is in: _/home/meina/Documents/HYPED/BBB_
