@@ -1,8 +1,12 @@
 # Using the BeagleBone Black on Windows:
 
-**Note:** To connect to the BeagleBone from your computer the BeagleBone must have its operating system installed already. If this is not the case then please follow the guide for that first before continuing.
+**Note:** BBB is a short form for BeagleBone Black.
 
-To compile your project onto the BeagleBone, you will need to learn how to connect the BBB to your computer and mount the BBB file system onto your computer as well. At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly.
+**Note:** To be able to connect to the BBB from your computer, the operating system of the BBB must alreday be installed on your computer. If this is not the case, please follow the guide for that first **before** continuing.
+
+To compile your project onto the BeagleBone, you will need to learn how to [connect the BBB](#step-1-ssh) to your computer and [mount the BBB file system onto your computer](#step-2-mounting-the-file-system) as well. 
+At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly.
+
 
 ## Summary of the guide:
 
@@ -21,34 +25,35 @@ $ ssh hyped@192.168.7.2
 
 ## Step 1: SSH
 
-To begin with connect the BeagleBone to your computer using the USB cable. This should cause the BeagleBone to power on and for a bunch of lights to flash. It may take a couple of minutes for your computer to detect that it is connected.
+1. Connect the BBB to your computer using the USB cable. This will cause the BBB to power on and some blue lights will start flashing. It may take a couple of minutes for your computer to detect that it is connected.
 
-To communicate with the BeagleBone from your laptop we will use SSH. If SSH is not installed on your computer you can install it by running the following command (for WSL) in your terminal:
+To communicate with the BBB from your laptop, we will use SSH. If SSH is not installed on your computer, you can install it by running the following command (for **WSL users only**) in your terminal:
 
 ```bash
 $ sudo apt-get install ssh
 ```
-For Cygwin users, open up the cygwin setup and select ssh package for installation.
+For **Cygwin users**, open up the cygwin setup and select ssh package for installation.
 
-With SSH installed we can connect to the BeagleBone by opening terminal and running the _ssh_ command. _ssh_ has the following syntax:
+2. With SSH installed, you can connect to the BBB by launching terminal and running the _ssh_ command. _ssh_ has the following command:
 
 ```bash
 $ ssh user@address
 ```
 
-In our case the _user_ is _hyped_ and the _address_ is the IP address of the BeagleBone: _192.168.7.2_
+In our case the _user_ is _hyped_ and the _address_ is the IP address of the BeagleBone - _192.168.7.2_.
 
-So your command should look like this:
+Therefoe, your command should look like this:
 
 ```bash
 $ ssh hyped@192.168.7.2
 ```
 
-You should then be prompted to enter a password, which for the user hyped is: _spacex_
+3. You will then be prompted to enter Hyped's password, which is: _spacex_
 
-If this is your first time connecting to the BeagleBone you should get a warning message which is normal, just continue and your computer should be connected.
+If this is your first time connecting to the BBB you should get a warning message which is normal, just continue and your computer should be connected.
 
-If you get some other output saying that you can't connect to the BeagleBone then see the **Troubleshooting** heading below.
+If you are prompted with an error message (something along the lines of "SOMEONE TRIED TO BREAK INTO THE SYSTEM"), then see the [Troubleshooting](#troubleshooting) section below.
+
 
 ## Step 2: Mounting the file system
 Before you attempt to mount BBB's file system, make sure you are able to ssh to the BBB.
