@@ -35,7 +35,7 @@ $ fusermount -uz /your_own_mount_point/
 ```
 
 
-##Step 1. SSH 
+## Step 1. SSH 
 
 1. Mac comes with SSH preinstalled but however, its default setting is disabled. To ensure it is enabled, run the following command in the command line.
 
