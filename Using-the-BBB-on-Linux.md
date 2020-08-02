@@ -34,10 +34,9 @@ $ fusermount -uz /your_own_mount_point/
 ```
 
 
-
 ## Step 1: SSH
 
-Connect the BBB to your computer using the USB cable. This will cause the BBB to power on and some blue lights will start flashing. It may take a couple of minutes for your computer to detect the BBB. 
+1. Connect the BBB to your computer using the USB cable. This will cause the BBB to power on and some blue lights will start flashing. It may take a couple of minutes for your computer to detect the BBB. 
 
 To communicate with the BBB from your laptop, we will use SSH. If SSH is not installed on your computer, you can install it by running the following command (for ubuntu or similar distros) in your terminal: 
 
@@ -45,7 +44,7 @@ To communicate with the BBB from your laptop, we will use SSH. If SSH is not ins
 $ sudo apt-get install ssh
 ```
 
-With SSH installed, you can connect to the BBB by launching your terminal and running the _ssh_ command. _ssh_ has the following syntax:
+2. With SSH installed, you can connect to the BBB by launching your terminal and running the _ssh_ command. _ssh_ has the following syntax:
 
 ```bash
 $ ssh user@address
@@ -59,11 +58,11 @@ Therefore, your command should look like this:
 $ ssh hyped@192.168.7.2
 ```
 
-You will then be prompted to enter a password, which is: _spacex_
+3. You will then be prompted to enter Hyped's password, which is: _spacex_
 
 If this is your first time connecting to the BBB, you will get a warning message which is normal. Just continue and your computer will be connected.
 
-If you get some other output saying that you can't connect to the BBB, then see the [Troubleshooting](#troubleshooting) section below.
+If you are prompted with an error message (something along the lines of "SOMEONE TRIED TO BREAK INTO THE SYSTEM"), then see the [Troubleshooting](#troubleshooting) section below.
 
 
 ## Step 2: Mounting the file system
@@ -105,10 +104,9 @@ If you get other output saying that you can't connect to the BBB, then see the [
 **Note:** Remember that the files that you mounted are **only** stored on the BBB and not on your computer. So as soon as you power off the BBB, the files that were mounted there will disappear.
 
 
-
 ## Step 3: Unmounting the BeagleBone
 
-To safely disconnect the BBB, don't unplug it right away. If you have mounted its file system, then you can run the following command to safely disconnect it:
+To safely disconnect the BBB, don't unplug it right away. If you have mounted its file system, you can run the following command to safely disconnect it:
 
 ```bash
 $ fusermount -uz /your_own_mount_point/
@@ -119,8 +117,7 @@ In my case, I will run:
 $ fusermount -uz /home/meina/Documents/HYPED/BBB/
 ```
 
-Then press the labelled _power_ button above the USB cable to turn it off before unplugging.
-
+Then press the labelled _power_ button above the USB cable to turn it off **before** unplugging.
 
 
 ## Troubleshooting:
