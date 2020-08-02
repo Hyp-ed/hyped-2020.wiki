@@ -7,6 +7,7 @@
 To compile your project onto the BBB, you will need to learn how to [connect the BBB](#step-1-ssh) to your computer and [mount the BBB file system onto your computer](#step-2-mounting-the-file-system) as well. 
 At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly. 
 
+
 ## Summary of the guide:
 
 - User: `hyped`
@@ -44,7 +45,7 @@ To communicate with the BBB from your laptop, we will use SSH. If SSH is not ins
 $ sudo apt-get install ssh
 ```
 
-2. With SSH installed, you can connect to the BBB by launching your terminal and running the _ssh_ command. _ssh_ has the following syntax:
+2. With SSH installed, you can connect to the BBB by launching your terminal and running the _ssh_ command. _ssh_ has the following command:
 
 ```bash
 $ ssh user@address
