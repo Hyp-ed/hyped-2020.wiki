@@ -1,8 +1,11 @@
 # Using the BeagleBone Black on Linux:
 
-**Note:** To connect to the BeagleBone from your computer the BeagleBone must have its operating system installed already. If this is not the case then please follow the guide for that first before continuing.
+**Note:** BBB is a short form for BeagleBone Black.
 
-To compile your project onto the BeagleBone, you will need to learn how to [connect the BBB](#step-1-ssh) to your computer and [mount the BBB file system onto your computer](#step-2-mounting-the-file-system) as well. At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly. 
+**Note:** To be able to connect to the BBB from your computer, the operating system of the BBB must already be installed on your computer. If this is not the case, please follow the guide for that **first** before continuing.
+
+To compile your project onto the BBB, you will need to learn how to [connect the BBB](#step-1-ssh) to your computer and [mount the BBB file system onto your computer](#step-2-mounting-the-file-system) as well. 
+At the end of this guide, there are instructions for adding aliases (basically shortcuts) to avoid typing out command line functions repeatedly. 
 
 ## Summary of the guide:
 
@@ -21,103 +24,108 @@ $ ssh hyped@192.168.7.2
 To mount the BeagleBone:
 
 ```bash
-$ sshfs hyped@192.168.7.2: /own_mount_point/
+$ sshfs hyped@192.168.7.2: /your_own_mount_point/
 ```
 
 To safely unmount:
 
 ```bash
-$ fusermount -uz /own_mount_point/
+$ fusermount -uz /your_own_mount_point/
 ```
 
 
 
 ## Step 1: SSH
 
-To begin with connect the BeagleBone to your computer using the USB cable. This should cause the BeagleBone to power on and for a bunch of lights to flash. It may take a couple of minutes for your computer to detect that it is connected. 
+Connect the BBB to your computer using the USB cable. This will cause the BBB to power on and some blue lights will start flashing. It may take a couple of minutes for your computer to detect the BBB. 
 
-To communicate with the BeagleBone from your laptop we will use SSH. If SSH is not installed on your computer you can install it by running the following command (for ubuntu or similar distros) in your terminal: 
+To communicate with the BBB from your laptop, we will use SSH. If SSH is not installed on your computer, you can install it by running the following command (for ubuntu or similar distros) in your terminal: 
 
 ```bash
 $ sudo apt-get install ssh
 ```
 
-With SSH installed we can connect to the BeagleBone by opening terminal and running the _ssh_ command. _ssh_ has the following syntax:
+With SSH installed, you can connect to the BBB by launching your terminal and running the _ssh_ command. _ssh_ has the following syntax:
 
 ```bash
 $ ssh user@address
 ```
 
-In our case the _user_ is _hyped_ and the _address_ is the IP address of the BeagleBone: _192.168.7.2_ 
+In our case, the _user_ is _hyped_ and the _address_ is the IP address of the BBB -  _192.168.7.2_ 
 
-So your command should look like this:
+Therefore, your command should look like this:
 
 ```bash
 $ ssh hyped@192.168.7.2
 ```
 
-You should then be prompted to enter a password, which for the user hyped is: _spacex_
+You will then be prompted to enter a password, which is: _spacex_
 
-If this is your first time connecting to the BeagleBone you should get a warning message which is normal, just continue and your computer should be connected.
+If this is your first time connecting to the BBB, you will get a warning message which is normal. Just continue and your computer will be connected.
 
-If you get some other output saying that you can't connect to the BeagleBone then see the [Troubleshooting](#troubleshooting) section below.
+If you get some other output saying that you can't connect to the BBB, then see the [Troubleshooting](#troubleshooting) section below.
 
 
 ## Step 2: Mounting the file system
 
-To edit and copy files across more easily you can mount the BeagleBone's file system on your computer.
+To edit and copy files across more easily, you can mount the BBB's file system onto your computer.
 
-To do this open a new terminal (on your computer, not connected to the BeagleBone) and decide where you want to put the BeagleBone. For example on my computer it is in: _/home/iain/hyped/BeagleBone/_
+To do this, launch a **new** terminal (on your computer and is not connected to the BBB) and decide where you want to put the BBB. For example, on my computer, it is in: _/home/meina/Documents/HYPED/BBB_
 
-You will want to create a directory/folder to hold the mounted file system. Change directory to where you want it to be. For example on my computer:
+You will need to create a directory/folder to hold the mounted file system. Change directory to where you want the directory/folder to be. For example, I want the folder that will hold the mounted file system to be in my HYPED directory. I will run:
 
 ```bash
-$ cd /home/iain/hyped
+$ cd /home/meina/Documents/HYPED
 ```
 
 Then create the directory:
 
 ```bash
-$ mkdir BeagleBone
+$ mkdir BBB
 ```
 
-Once you have that done you can use the _sshfs_ command to mount the BeagleBone to this directory. If _sshfs_ is not installed on your computer you will need to install it using the same command used to install ssh (just replace _ssh_ with _sshfs_). The syntax for _sshfs_ is as follows: 
+Once you have done that, you can use the _sshfs_ command to mount the BBB to this directory. If _sshfs_ is not installed on your computer, you will need to install it using the same command used to install ssh (just replace _ssh_ with _sshfs_). The command for _sshfs_ is as follows: 
 
 ```bash
-$ sshfs user@address: /own_mount_point/
+$ sshfs user@address: /your_own_mount_point/
 ```
 
-So I would run:
+In my case, I will run:
 
 ```bash
-$ sshfs hyped@192.168.7.2: /home/iain/hyped/BeagleBone/
+$ sshfs hyped@192.168.7.2: /home/meina/Documents/HYPED/BBB/
 ```
 
-After entering the password you should not get any other output. You can now edit and view the files in your own text editor like you would files on your own computer as well as drag and drop files onto the BeagleBone.
+After entering the password, you should not get any other output. You can now edit/view the files in your own text editor as well as drag and drop files onto the BBB.
 
-If you get other output saying that you can't connect to the BeagleBone then see the [Troubleshooting](#troubleshooting) section below.
+If you get other output saying that you can't connect to the BBB, then see the [Troubleshooting](#troubleshooting) section below.
 
-**Note:** The mount point must be either the absolute file path to the directory in which you want to mount the BeagleBone or the relative file path from your current directory.
+**Note:** The mount point must be either the absolute file path to the directory in which you want to mount the BBB or the relative file path from your current directory.
 
-**Note:** Remember that the files that you mounted are still only stored on the BeagleBone and not on your computer so as soon as you power off the BeagleBone the files that were mounted there will disappear.
+**Note:** Remember that the files that you mounted are **only** stored on the BBB and not on your computer. So as soon as you power off the BBB, the files that were mounted there will disappear.
 
 
 
 ## Step 3: Unmounting the BeagleBone
 
-To safely disconnect the BeagleBone don't unplug it right away. If you have mounted its file system then you can run the following command to safely disconnect it:
+To safely disconnect the BBB, don't unplug it right away. If you have mounted its file system, then you can run the following command to safely disconnect it:
 
 ```bash
-$ fusermount -uz /own_mount_point/
+$ fusermount -uz /your_own_mount_point/
+```
+In my case, I will run:
+
+```bash
+$ fusermount -uz /home/meina/Documents/HYPED/BBB/
 ```
 
-Then press the labelled power button above the usb cable to turn it off before unplugging.
+Then press the labelled _power_ button above the USB cable to turn it off before unplugging.
 
 
 
 ## Troubleshooting:
 
-If you have connected to a different BeagleBone before and try connecting again your computer might not let you. 
+If you have connected to a different BeagleBone before and try connecting again, your computer might not let you. 
 
 The solution for this is to enter the following command in the terminal:
 
