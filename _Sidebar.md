@@ -16,6 +16,7 @@
     * [Mac](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Mac)
     * [Windows](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-BBB-on-Windows)
     * [Mac crosscompiler](https://github.com/Hyp-ed/hyped-2020/wiki/Using-the-Mac-crosscompiler-for-the-BBB)
+    * [Linux crosscompiler](https://github.com/Hyp-ed/hyped-2020/wiki/Linux-crosscompiler-for-the-BBB)
   * Testing
     * [Set Up and Running Test Suite](https://github.com/Hyp-ed/hyped-2020/wiki/Set-Up-and-Running)
     * [Unit Testing](https://github.com/Hyp-ed/hyped-2020/wiki/Unit-Testing)
